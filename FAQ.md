@@ -12,7 +12,7 @@
 
 ### Welche JavaScript-Version läuft auf dem Server?
 
-Der Server nutzt die **Rhino Engine 1.7.15**. Das entspricht ungefähr ES5. Vermeide daher `let`, `const`, Arrow Functions, Template Literals und andere ES6+-Features in deinem **Server-Code** (`main.js` und weitere serverseitige Dateien).
+Der Server nutzt die Rhino Engine 1.9.1, die im ES6-Sprachmodus läuft und viele gängige ES6-Funktionen unterstützt – allerdings nicht den vollständigen Standard. Informationen zur Kompatibilität mit aktuellen JavaScript-Funktionen findest du hier: https://mozilla.github.io/rhino/compat/engines.html.
 
 Im **Frontend** (`www/`-Ordner) kannst du modernes JavaScript verwenden, da es im Browser des Clients läuft.
 
