@@ -32,20 +32,20 @@ user.transferKnuddelToApp(knuddelAmount, 'Spende', {
 
 ```javascript
 // Bevor der Transfer durchgeführt wird (optional: ablehnen)
-// Innerhalb von var App = (new function() { ... }());
-this.onBeforeKnuddelReceived = function(knuddelTransfer) {
+// Innerhalb von var App = { ... };
+onBeforeKnuddelReceived: function(knuddelTransfer) {
     // Transfer akzeptieren oder ablehnen
     knuddelTransfer.accept();
     // Oder: knuddelTransfer.reject('Grund für Ablehnung');
-};
+},
 
 // Nach erfolgreichem Transfer
-// Innerhalb von var App = (new function() { ... }());
-this.onKnuddelReceived = function(sender, receiver, knuddelAmount, transferReason) {
+// Innerhalb von var App = { ... };
+onKnuddelReceived: function(sender, receiver, knuddelAmount, transferReason) {
     KnuddelsServer.getDefaultLogger().info(
         sender.getNick() + ' hat ' + knuddelAmount.asNumber() + ' Knuddel gesendet'
     );
-};
+},
 ```
 
 ---
@@ -125,10 +125,10 @@ Für **neue Apps** reicht der einfache Workflow mit `transferKnuddelToApp` und `
 
 ```javascript
 // Nutzer zahlt ein
-// Innerhalb von var App = (new function() { ... }());
-this.onKnuddelReceived = function(sender, receiver, knuddelAmount, transferReason) {
+// Innerhalb von var App = { ... };
+onKnuddelReceived: function(sender, receiver, knuddelAmount, transferReason) {
     sender.sendPrivateMessage('Danke für ' + knuddelAmount.asNumber() + ' Knuddel!');
-};
+},
 
 // App zahlt aus
 KnuddelsServer.getDefaultBotUser().transferKnuddel(user, new KnuddelAmount(5), {

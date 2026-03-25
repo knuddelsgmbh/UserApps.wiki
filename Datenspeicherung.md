@@ -61,8 +61,8 @@ appPersistence.deleteObject('config');
 Jeder Nutzer hat einen eigenen Speicherbereich. Ideal für Punkte, Einstellungen, Spielfortschritt usw.
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onUserJoined = function(user) {
+// Innerhalb von var App = { ... };
+onUserJoined: function(user) {
     var userPersistence = user.getPersistence();
 
     // Zahlen
@@ -79,7 +79,7 @@ this.onUserJoined = function(user) {
 
     // Zahlen atomisch erhöhen
     userPersistence.addNumber('points', 10);
-};
+},
 ```
 
 → [UserPersistence-Dokumentation](https://developer.knuddels.de/docs/classes/UserPersistence.html)
@@ -129,8 +129,8 @@ function addPoints(user, amount) {
 }
 
 // Highscore an den Client senden
-// Innerhalb von var App = (new function() { ... }());
-this.onEventReceived = function(user, type, data, appContentSession) {
+// Innerhalb von var App = { ... };
+onEventReceived: function(user, type, data, appContentSession) {
     if (type === "getHighscore") {
         var bestUsers = UserPersistenceNumbers.getSortedEntries('points', {
             ascending: false,
@@ -159,7 +159,7 @@ this.onEventReceived = function(user, type, data, appContentSession) {
             });
         }
     }
-};
+},
 ```
 
 ---

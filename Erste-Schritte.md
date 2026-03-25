@@ -62,29 +62,29 @@ mayBeInstalledBy.2 = DeinNickname.knuddelsDE
 ### 3. main.js – Dein erster Server-Code
 
 ```javascript
-var App = (new function() {
+var App = {
 
     // Wird aufgerufen, wenn die App gestartet wird
-    this.onAppStart = function() {
+    onAppStart: function() {
         KnuddelsServer.getDefaultLogger().info('App wurde gestartet!');
-    };
+    },
 
     // Wird aufgerufen, wenn ein Nutzer den Channel betritt
-    this.onUserJoined = function(user) {
+    onUserJoined: function(user) {
         user.sendPrivateMessage('Willkommen! Gib °>/meineApp|Klick hier<° ein, um die App zu öffnen.');
-    };
+    },
 
     // Events vom Frontend empfangen
-    this.onEventReceived = function(user, type, data, appContentSession) {
+    onEventReceived: function(user, type, data, appContentSession) {
         if (type === "ping") {
             if (appContentSession) {
                 appContentSession.sendEvent('pong', { success: true });
             }
         }
-    };
+    },
 
     // Chat-Befehle
-    this.chatCommands = {
+    chatCommands: {
         meineApp: function(user, params, command) {
             var htmlFile = new HTMLFile("index.html", {});
             var popup = AppContent.popupContent(htmlFile, 400, 300);
@@ -96,12 +96,11 @@ var App = (new function() {
                 user.sendPrivateMessage("Die App kann auf deinem Gerät leider nicht angezeigt werden.");
             }
         }
-    };
-
-}());
+    }
+};
 ```
 
-> **Wichtig:** Alle Hooks und Chat-Befehle stehen innerhalb von `var App = (new function() { ... }());`. Hooks werden mit `this.` definiert. Mehr dazu unter [App-Lifecycle](App-Lifecycle).
+> **Wichtig:** Alle Hooks und Chat-Befehle werden als Eigenschaften des `App`-Objekts definiert. Beachte die Kommas zwischen den Eigenschaften. Mehr dazu unter [App-Lifecycle](App-Lifecycle).
 
 ### 4. www/index.html – Dein erstes Frontend
 

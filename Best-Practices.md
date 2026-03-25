@@ -128,19 +128,19 @@ KnuddelsServer.require('persistence.js');
 Der Server kann jederzeit unerwartet herunterfahren. Deine App muss damit umgehen können:
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onAppStart = function() {
+// Innerhalb von var App = { ... };
+onAppStart: function() {
     // Zustand aus der Persistence wiederherstellen
     var lastState = KnuddelsServer.getPersistence().getObject('lastState', null);
     if (lastState) {
         // Spiel fortsetzen...
     }
-};
+},
 
-this.onShutdown = function() {
+onShutdown: function() {
     // Aktuellen Zustand sichern
     KnuddelsServer.getPersistence().setObject('lastState', getCurrentState());
-};
+},
 ```
 
 ### Frontend öffnen: Best Practice
@@ -148,8 +148,8 @@ this.onShutdown = function() {
 Für die meisten Apps ist es üblich, das Frontend zu öffnen, wenn ein Nutzer den Channel betritt oder wenn der AppServer neu startet:
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onUserJoined = function(user) {
+// Innerhalb von var App = { ... };
+onUserJoined: function(user) {
     if (user.canShowAppViewMode(AppViewMode.Popup)) {
         var pageData = {
             username: user.getNick(),
@@ -160,7 +160,7 @@ this.onUserJoined = function(user) {
         popup.setResponsive(true);
         user.sendAppContent(popup);
     }
-};
+},
 ```
 
 ### Direct Connection – Wann sinnvoll?

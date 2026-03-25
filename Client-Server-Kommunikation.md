@@ -11,7 +11,7 @@ UserApps bestehen aus einem Server-Teil (JavaScript auf dem AppServer) und einem
 │   Client (Browser)  │  Events │   Server (Rhino)    │
 │                     │ ──────► │                     │
 │  www/index.html     │         │  main.js            │
-│  Client.sendEvent() │         │  this.onEventReceived│
+│  Client.sendEvent() │         │  App.onEventReceived │
 │                     │ ◄────── │                     │
 │  Client.addEventListener()    │  session.sendEvent()│
 └─────────────────────┘         └─────────────────────┘
@@ -24,8 +24,8 @@ UserApps bestehen aus einem Server-Teil (JavaScript auf dem AppServer) und einem
 Bevor Client-Server-Kommunikation stattfinden kann, musst du dem Nutzer ein HTML-UI anzeigen. Das geschieht über `AppContent`:
 
 ```javascript
-// Servercode (innerhalb von var App = (new function() { ... }());)
-this.chatCommands = {
+// Servercode (innerhalb von var App = { ... };)
+chatCommands: {
     openApp: function(user, params, command) {
         // pageData: initiale Daten, die an den Client geschickt werden
         var pageData = {
@@ -43,7 +43,7 @@ this.chatCommands = {
             user.sendPrivateMessage("Die App kann auf deinem Gerät leider nicht angezeigt werden.");
         }
     }
-};
+},
 ```
 
 ---
@@ -87,8 +87,8 @@ function kaufeItem(itemId) {
 Der Server empfängt das Event im `onEventReceived`-Hook:
 
 ```javascript
-// Servercode (innerhalb von var App = (new function() { ... }());)
-this.onEventReceived = function(user, type, data, appContentSession) {
+// Servercode (innerhalb von var App = { ... };)
+onEventReceived: function(user, type, data, appContentSession) {
     if (type === "kaufeItem") {
         var itemId = data.itemId;
         var menge = data.menge;
@@ -104,7 +104,7 @@ this.onEventReceived = function(user, type, data, appContentSession) {
             neuerKontostand: 950
         });
     }
-};
+},
 ```
 
 ---
@@ -114,13 +114,13 @@ this.onEventReceived = function(user, type, data, appContentSession) {
 Der Server sendet Events an den Client über die `appContentSession`:
 
 ```javascript
-// Servercode (innerhalb von var App = (new function() { ... }());)
-this.onEventReceived = function(user, type, data, appContentSession) {
+// Servercode (innerhalb von var App = { ... };)
+onEventReceived: function(user, type, data, appContentSession) {
     if (type === "getHighscore") {
         var highscore = berechneHighscore();
         appContentSession.sendEvent('highscore', { daten: highscore });
     }
-};
+},
 ```
 
 Der Client lauscht auf Events mit `Client.addEventListener()`:
@@ -167,8 +167,8 @@ if (typeof Client !== 'undefined') {
 Du kannst reagieren, wenn ein Nutzer das App-Fenster schließt:
 
 ```javascript
-// Servercode (innerhalb von var App = (new function() { ... }());)
-this.chatCommands = {
+// Servercode (innerhalb von var App = { ... };)
+chatCommands: {
     openApp: function(user, params, command) {
         var htmlFile = new HTMLFile("index.html", {});
         var popup = AppContent.popupContent(htmlFile, 480, 720);
@@ -181,7 +181,7 @@ this.chatCommands = {
             );
         });
     }
-};
+},
 ```
 
 ---

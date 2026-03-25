@@ -59,7 +59,7 @@ mayBeInstalledBy.2 = DeinNickname.knuddelsDE
 
 Jetzt beginnen wir mit der Datei `main.js`. Hier läuft die gesamte Spiellogik. Wir bauen den Code Stück für Stück auf.
 
-Jede Knuddels-App braucht ein `App`-Objekt. Das wird mit einem speziellen Pattern angelegt: `var App = (new function() { ... }());`. Innerhalb dieses Blocks definierst du deine Hooks (mit `this.`) und Hilfsfunktionen. Fang mit diesem Grundgerüst an:
+Jede Knuddels-App braucht ein `App`-Objekt, in dem du deine Hooks und Chat-Befehle als Eigenschaften definierst. Hilfsfunktionen stehen als normale Funktionen außerhalb des Objekts. Fang mit diesem Grundgerüst an:
 
 ```javascript
 // ===================================================
@@ -70,11 +70,11 @@ Jede Knuddels-App braucht ein `App`-Objekt. Das wird mit einem speziellen Patter
 var warteschlange = null;   // User-Objekt des wartenden Spielers
 var aktuellesSpiel = null;  // Objekt mit allen Infos zum laufenden Spiel
 
-var App = (new function() {
+var App = {
 
 // ----- App-Lifecycle -----
 
-this.onAppStart = function() {
+onAppStart: function() {
     var logger = KnuddelsServer.getDefaultLogger();
     logger.info('Tic-Tac-Toe App gestartet!');
 
@@ -83,23 +83,23 @@ this.onAppStart = function() {
     toplistAccess.createOrUpdateToplist('ttt_siege', 'Tic-Tac-Toe Siege', {
         ascending: false
     });
-};
+},
 
-this.onShutdown = function() {
+onShutdown: function() {
     // Aufräumen beim Beenden
     warteschlange = null;
     aktuellesSpiel = null;
-};
+},
 ```
 
-> **Hinweis:** Ab hier zeigen wir immer nur die einzelnen Abschnitte, die du der Reihe nach **innerhalb** des `var App = (new function() { ... }());`-Blocks ergänzt. Das schließende `}());` kommt ganz am Ende – in Schritt 11.
+> **Hinweis:** Ab hier zeigen wir immer nur die einzelnen Abschnitte, die du der Reihe nach als Eigenschaften in das `var App = { ... };`-Objekt einfügst. Achte auf die Kommas zwischen den Eigenschaften. Das schließende `};` kommt ganz am Ende – in Schritt 11.
 
 **Was passiert hier?**
 
 - `warteschlange` merkt sich den Spieler, der gerade auf einen Gegner wartet.
 - `aktuellesSpiel` enthält alle Daten zum laufenden Spiel (Spieler, Spielfeld, wer dran ist).
 - In `onAppStart` erstellen wir gleich eine **Toplist** für die Siege. Sie basiert auf dem UserPersistence-Key `ttt_siege` und zeigt die Spieler mit den meisten Siegen ganz oben.
-- Hooks wie `onAppStart` werden mit `this.` definiert – das ist die Knuddels-Konvention.
+- Hooks wie `onAppStart` werden als Eigenschaften des `App`-Objekts definiert.
 
 ---
 
@@ -110,7 +110,7 @@ Spieler sollen über Chat-Befehle mit der App interagieren können. Füge diesen
 ```javascript
 // ----- Chat-Befehle -----
 
-this.chatCommands = {
+chatCommands: {
     // /ttt – Öffnet die App
     ttt: function(user, params, command) {
         oeffneApp(user);
@@ -123,10 +123,10 @@ this.chatCommands = {
     ttttop: function(user, params, command) {
         oeffneApp(user);
     }
-};
+},
 ```
 
-> **Beachte:** Chat-Befehle werden als Objekt auf `this.chatCommands` definiert – nicht einzeln zugewiesen.
+> **Beachte:** Chat-Befehle werden als Objekt auf `chatCommands` definiert – als eine Eigenschaft des `App`-Objekts.
 
 Die Funktionen `oeffneApp` und `spielBeitreten` schreiben wir in den nächsten Schritten.
 
@@ -292,7 +292,7 @@ Wenn ein Spieler auf ein Feld klickt, schickt das Frontend ein Event an den Serv
 ```javascript
 // ----- Events vom Client empfangen -----
 
-this.onEventReceived = function(user, type, data, appContentSession) {
+onEventReceived: function(user, type, data, appContentSession) {
     if (type === 'zug') {
         zugVerarbeiten(user, data.position);
     } else if (type === 'getToplist') {
@@ -300,7 +300,7 @@ this.onEventReceived = function(user, type, data, appContentSession) {
     } else if (type === 'spielBeitreten') {
         spielBeitreten(user);
     }
-};
+},
 
 // ----- Zug verarbeiten -----
 
@@ -499,7 +499,7 @@ Wenn ein Spieler während eines Spiels den Channel verlässt, sollte das Spiel a
 ```javascript
 // ----- Nutzer verlässt den Channel -----
 
-this.onUserLeft = function(user) {
+onUserLeft: function(user) {
     // Aus der Warteschlange entfernen
     if (warteschlange !== null && warteschlange.getUserId() === user.getUserId()) {
         warteschlange = null;
@@ -527,12 +527,12 @@ this.onUserLeft = function(user) {
             aktuellesSpiel = null;
         }
     }
-};
+}
 
-}()); // <-- Hier schließt sich der var App = (new function() { ... }()); Block
+}; // <-- Hier schließt sich das var App = { ... }; Objekt
 ```
 
-**Damit ist der Server-Code komplett!** Die schließende `}());`-Klammer beendet den App-Block. Wenn du möchtest, kannst du einmal alles zusammen in die `main.js` kopieren und weitermachen mit dem Frontend.
+**Damit ist der Server-Code komplett!** Das schließende `};` beendet das App-Objekt. Beachte, dass die Hilfsfunktionen (`oeffneApp`, `spielBeitreten`, `spielStarten` usw.) als normale Funktionen außerhalb des Objekts stehen und von den Hooks aufgerufen werden. Wenn du möchtest, kannst du einmal alles zusammen in die `main.js` kopieren und weitermachen mit dem Frontend.
 
 ---
 

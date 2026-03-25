@@ -73,8 +73,8 @@ var domains = extServer.getAllAccessibleDomains();
 ## Praxisbeispiel: Wetter-App
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.chatCommands = {
+// Innerhalb von var App = { ... };
+chatCommands: {
     wetter: function(user, params, command) {
         if (!params || params.trim().length === 0) {
             user.sendPrivateMessage('Bitte gib eine Stadt an: /wetter Berlin');
@@ -96,7 +96,7 @@ this.chatCommands = {
             }
         });
     }
-};
+},
 ```
 
 ---

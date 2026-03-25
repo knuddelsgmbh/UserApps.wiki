@@ -11,8 +11,8 @@ Jeder Nutzer im Channel wird durch ein `User`-Objekt repräsentiert. Du erhälts
 ### Grundlegende Eigenschaften
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onUserJoined = function(user) {
+// Innerhalb von var App = { ... };
+onUserJoined: function(user) {
     var nick      = user.getNick();           // Nickname
     var userId    = user.getUserId();         // Numerische ID
     var alter     = user.getAge();            // Alter
@@ -20,7 +20,7 @@ this.onUserJoined = function(user) {
     var status    = user.getUserStatus();     // UserStatus.Newbie, .User, etc.
     var regDatum  = user.getRegDate();        // Registrierungsdatum
     var clientTyp = user.getClientType();     // ClientType.Browser, .Android, etc.
-};
+},
 ```
 
 ### Status-Abfragen
@@ -130,24 +130,24 @@ user.sendPostMessage('Betreff', 'Nachrichtentext');
 ### PublicMessage – Öffentliche Channel-Nachricht
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onPublicMessage = function(publicMessage) {
+// Innerhalb von var App = { ... };
+onPublicMessage: function(publicMessage) {
     var autor = publicMessage.getAuthor();    // User-Objekt
     var text = publicMessage.getText();       // Verarbeiteter Text
     var rawText = publicMessage.getRawText(); // Original-Text
     var datum = publicMessage.getCreationDate();
-};
+},
 ```
 
 ### PrivateMessage – Private Nachricht
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onPrivateMessage = function(privateMessage) {
+// Innerhalb von var App = { ... };
+onPrivateMessage: function(privateMessage) {
     var autor = privateMessage.getAuthor();
     var text = privateMessage.getText();
     autor.sendPrivateMessage('Danke für deine Nachricht!');
-};
+},
 ```
 
 ### PublicActionMessage – Action-Nachricht
@@ -155,11 +155,11 @@ this.onPrivateMessage = function(privateMessage) {
 Wird ausgelöst durch `/me`-Nachrichten:
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
-this.onPublicActionMessage = function(publicActionMessage) {
+// Innerhalb von var App = { ... };
+onPublicActionMessage: function(publicActionMessage) {
     var autor = publicActionMessage.getAuthor();
     var text = publicActionMessage.getText();
-};
+},
 ```
 
 → [Message-Dokumentation](https://developer.knuddels.de/docs/classes/Message.html)
@@ -188,34 +188,33 @@ Mehr dazu unter [KCode-Formatierung](KCode).
 ## Praxisbeispiel: Begrüßungs-Bot
 
 ```javascript
-var App = (new function() {
+var App = {
 
-    this.onAppStart = function() {
+    onAppStart: function() {
         KnuddelsServer.getDefaultLogger().info('Begrüßungs-Bot gestartet');
-    };
+    },
 
-    this.onUserJoined = function(user) {
-    var bot = KnuddelsServer.getDefaultBotUser();
-    var stunde = new Date().getHours();
-    var gruss;
+    onUserJoined: function(user) {
+        var bot = KnuddelsServer.getDefaultBotUser();
+        var stunde = new Date().getHours();
+        var gruss;
 
-    if (stunde < 12) {
-        gruss = 'Guten Morgen';
-    } else if (stunde < 18) {
-        gruss = 'Guten Tag';
-    } else {
-        gruss = 'Guten Abend';
+        if (stunde < 12) {
+            gruss = 'Guten Morgen';
+        } else if (stunde < 18) {
+            gruss = 'Guten Tag';
+        } else {
+            gruss = 'Guten Abend';
+        }
+
+        bot.sendPublicMessage(gruss + ', ' + user.getProfileLink() + '! Willkommen im Channel.');
+
+        // Private Nachricht mit Hilfe
+        user.sendPrivateMessage(
+            'Verfügbare Befehle: °>/hilfe|/hilfe<° und °>/regeln|/regeln<°'
+        );
     }
-
-    bot.sendPublicMessage(gruss + ', ' + user.getProfileLink() + '! Willkommen im Channel.');
-
-    // Private Nachricht mit Hilfe
-    user.sendPrivateMessage(
-        'Verfügbare Befehle: °>/hilfe|/hilfe<° und °>/regeln|/regeln<°'
-    );
-    };
-
-}());
+};
 ```
 
 ---

@@ -89,7 +89,7 @@ Registriere sie als **Globale App**. Siehe [Globale Apps](Globale-Apps).
 Quests werden über das `QuestAccess`-Objekt als gelöst markiert. Die Methode `solvedQuest()` setzt die angegebene Quest auf erledigt:
 
 ```javascript
-// Innerhalb von var App = (new function() { ... }());
+// Innerhalb von var App = { ... };
 // z.B. in einem Event-Handler oder Chat-Befehl:
 var questAccess = user.getQuestAccess();
 questAccess.solvedQuest('questName');
