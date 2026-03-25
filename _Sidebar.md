@@ -5,7 +5,7 @@
 - **[Dev-Server](Dev-Server)** – Entwicklungsumgebung und Testen
 
 ### Kernkonzepte
-- **[App-Lifecycle und Hooks](App-Lifecycle)** – `onInitApp`, `onUserJoined` und Co.
+- **[App-Lifecycle und Hooks](App-Lifecycle)** – `onAppStart`, `onUserJoined` und Co.
 - **[Server-API Grundlagen](Server-API)** – `KnuddelsServer`, `Channel`, `Logger`
 - **[Client-Server-Kommunikation](Client-Server-Kommunikation)** – Events zwischen Frontend und Backend
 
@@ -17,6 +17,10 @@
 - **[Toplisten](Toplisten)** – Ranglisten und Highscores
 - **[Globale Apps](Globale-Apps)** – Apps im "Apps & Spiele"-Menü
 - **[Externe Server-Kommunikation](Externe-Server)** – HTTP-Requests an externe APIs
+
+### Tutorials
+- **[Tutorials](Tutorials)** – Übersicht aller Tutorials
+- **[Tic-Tac-Toe](Tutorial-Tic-Tac-Toe)** – Multiplayer-Spiel mit Bestenliste
 
 ### Referenz & Hilfe
 - **[Best Practices](Best-Practices)** – Tipps, Limits und häufige Fehler
