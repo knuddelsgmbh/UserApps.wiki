@@ -157,9 +157,11 @@ UserApps laufen sowohl auf Desktop als auch auf mobilen Geräten. Empfehlungen:
 ## Praxisbeispiel: Mehrseitige App
 
 ```javascript
-// Servercode
-App.chatCommands.menu = function(user, params, func) {
-    openPage(user, 'menu.html', { name: user.getNick() });
+// Servercode (innerhalb von var App = (new function() { ... }());)
+this.chatCommands = {
+    menu: function(user, params, func) {
+        openPage(user, 'menu.html', { name: user.getNick() });
+    }
 };
 
 function openPage(user, page, data) {
@@ -178,7 +180,7 @@ function openPage(user, page, data) {
     });
 }
 
-App.onEventReceived = function(user, type, data, appContentSession) {
+this.onEventReceived = function(user, type, data, appContentSession) {
     if (type === "navigate") {
         openPage(user, data.page + '.html', data.pageData || {});
     }

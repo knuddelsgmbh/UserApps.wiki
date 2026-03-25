@@ -7,7 +7,8 @@ Toplisten sind Ranglisten, die auf `UserPersistenceNumbers`-Werten basieren. Sie
 ## Toplist erstellen
 
 ```javascript
-App.onInitApp = function() {
+// Innerhalb von var App = (new function() { ... }());
+this.onAppStart = function() {
     var toplistAccess = KnuddelsServer.getToplistAccess();
 
     // Toplist basierend auf dem UserPersistence-Key "points"

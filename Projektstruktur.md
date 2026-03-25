@@ -59,6 +59,9 @@ mayBeInstalledBy.2 = DeinNick.knuddelsDE
 # Jeder auf dem Server darf die App installieren
 mayBeInstalledBy.3 = *.knuddelsDE
 
+# App funktioniert auch in Tochterchannels
+multiChannel = true
+
 # Direct Connection für schnellere Kommunikation (siehe Best Practices)
 directConnection = knuddelsDE
 
@@ -75,6 +78,7 @@ appleDeveloperId = DEINE_APPLE_ID
 | `autoUpdate` | Bei `true` wird die App bei FTP-Upload automatisch aktualisiert |
 | `appDeveloper.<server>` | Dein Nickname auf dem jeweiligen Server |
 | `mayBeInstalledBy.<n>` | Liste von Nicknames, die die App installieren dürfen |
+| `multiChannel` | Bei `true` funktioniert die App auch in Tochterchannels des Channels, in dem sie installiert ist |
 | `directConnection` | Aktiviert Direct Connection für den angegebenen Server |
 | `appleDeveloperId` | Nötig, damit die App unter iOS funktioniert |
 

@@ -61,7 +61,8 @@ appPersistence.deleteObject('config');
 Jeder Nutzer hat einen eigenen Speicherbereich. Ideal für Punkte, Einstellungen, Spielfortschritt usw.
 
 ```javascript
-App.onUserJoined = function(user) {
+// Innerhalb von var App = (new function() { ... }());
+this.onUserJoined = function(user) {
     var userPersistence = user.getPersistence();
 
     // Zahlen
@@ -128,7 +129,8 @@ function addPoints(user, amount) {
 }
 
 // Highscore an den Client senden
-App.onEventReceived = function(user, type, data, appContentSession) {
+// Innerhalb von var App = (new function() { ... }());
+this.onEventReceived = function(user, type, data, appContentSession) {
     if (type === "getHighscore") {
         var bestUsers = UserPersistenceNumbers.getSortedEntries('points', {
             ascending: false,

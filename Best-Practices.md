@@ -128,7 +128,8 @@ KnuddelsServer.require('persistence.js');
 Der Server kann jederzeit unerwartet herunterfahren. Deine App muss damit umgehen können:
 
 ```javascript
-App.onInitApp = function() {
+// Innerhalb von var App = (new function() { ... }());
+this.onAppStart = function() {
     // Zustand aus der Persistence wiederherstellen
     var lastState = KnuddelsServer.getPersistence().getObject('lastState', null);
     if (lastState) {
@@ -136,7 +137,7 @@ App.onInitApp = function() {
     }
 };
 
-App.onShutdownApp = function() {
+this.onShutdownApp = function() {
     // Aktuellen Zustand sichern
     KnuddelsServer.getPersistence().setObject('lastState', getCurrentState());
 };
@@ -147,7 +148,8 @@ App.onShutdownApp = function() {
 Für die meisten Apps ist es üblich, das Frontend zu öffnen, wenn ein Nutzer den Channel betritt oder wenn der AppServer neu startet:
 
 ```javascript
-App.onUserJoined = function(user) {
+// Innerhalb von var App = (new function() { ... }());
+this.onUserJoined = function(user) {
     if (user.canShowAppViewMode(AppViewMode.Popup)) {
         var htmlFile = new HTMLFile("index.html", getPageData(user));
         var popup = AppContent.popupContent(htmlFile, 480, 720);

@@ -11,7 +11,7 @@ UserApps bestehen aus einem Server-Teil (JavaScript auf dem AppServer) und einem
 │   Client (Browser)  │  Events │   Server (Rhino)    │
 │                     │ ──────► │                     │
 │  www/index.html     │         │  main.js            │
-│  Client.sendEvent() │         │  App.onEventReceived│
+│  Client.sendEvent() │         │  this.onEventReceived│
 │                     │ ◄────── │                     │
 │  Client.addEventListener()    │  session.sendEvent()│
 └─────────────────────┘         └─────────────────────┘
@@ -24,22 +24,24 @@ UserApps bestehen aus einem Server-Teil (JavaScript auf dem AppServer) und einem
 Bevor Client-Server-Kommunikation stattfinden kann, musst du dem Nutzer ein HTML-UI anzeigen. Das geschieht über `AppContent`:
 
 ```javascript
-// Servercode
-App.chatCommands.openApp = function(user, params, func) {
-    // pageData: initiale Daten, die an den Client geschickt werden
-    var pageData = {
-        username: user.getNick(),
-        points: user.getPersistence().getNumber('points', 0)
-    };
+// Servercode (innerhalb von var App = (new function() { ... }());)
+this.chatCommands = {
+    openApp: function(user, params, func) {
+        // pageData: initiale Daten, die an den Client geschickt werden
+        var pageData = {
+            username: user.getNick(),
+            points: user.getPersistence().getNumber('points', 0)
+        };
 
-    var htmlFile = new HTMLFile("index.html", pageData);
-    var popup = AppContent.popupContent(htmlFile, 480, 720);
-    popup.setResponsive(true);
+        var htmlFile = new HTMLFile("index.html", pageData);
+        var popup = AppContent.popupContent(htmlFile, 480, 720);
+        popup.setResponsive(true);
 
-    if (user.canShowAppViewMode(AppViewMode.Popup)) {
-        user.sendAppContent(popup);
-    } else {
-        user.sendPrivateMessage("Die App kann auf deinem Gerät leider nicht angezeigt werden.");
+        if (user.canShowAppViewMode(AppViewMode.Popup)) {
+            user.sendAppContent(popup);
+        } else {
+            user.sendPrivateMessage("Die App kann auf deinem Gerät leider nicht angezeigt werden.");
+        }
     }
 };
 ```
@@ -85,8 +87,8 @@ function kaufeItem(itemId) {
 Der Server empfängt das Event im `onEventReceived`-Hook:
 
 ```javascript
-// Servercode
-App.onEventReceived = function(user, type, data, appContentSession) {
+// Servercode (innerhalb von var App = (new function() { ... }());)
+this.onEventReceived = function(user, type, data, appContentSession) {
     if (type === "kaufeItem") {
         var itemId = data.itemId;
         var menge = data.menge;
@@ -112,8 +114,8 @@ App.onEventReceived = function(user, type, data, appContentSession) {
 Der Server sendet Events an den Client über die `appContentSession`:
 
 ```javascript
-// Servercode
-App.onEventReceived = function(user, type, data, appContentSession) {
+// Servercode (innerhalb von var App = (new function() { ... }());)
+this.onEventReceived = function(user, type, data, appContentSession) {
     if (type === "getHighscore") {
         var highscore = berechneHighscore();
         appContentSession.sendEvent('highscore', { daten: highscore });
@@ -165,18 +167,20 @@ if (typeof Client !== 'undefined') {
 Du kannst reagieren, wenn ein Nutzer das App-Fenster schließt:
 
 ```javascript
-// Servercode
-App.chatCommands.openApp = function(user, params, func) {
-    var htmlFile = new HTMLFile("index.html", {});
-    var popup = AppContent.popupContent(htmlFile, 480, 720);
+// Servercode (innerhalb von var App = (new function() { ... }());)
+this.chatCommands = {
+    openApp: function(user, params, func) {
+        var htmlFile = new HTMLFile("index.html", {});
+        var popup = AppContent.popupContent(htmlFile, 480, 720);
 
-    user.sendAppContent(popup);
+        user.sendAppContent(popup);
 
-    popup.addCloseListener(function(user, appContent) {
-        user.sendPrivateMessage(
-            "App geschlossen. Klicke °>/openApp|hier<°, um sie erneut zu öffnen."
-        );
-    });
+        popup.addCloseListener(function(user, appContent) {
+            user.sendPrivateMessage(
+                "App geschlossen. Klicke °>/openApp|hier<°, um sie erneut zu öffnen."
+            );
+        });
+    }
 };
 ```
 

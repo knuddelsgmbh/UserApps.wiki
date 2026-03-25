@@ -11,7 +11,8 @@ Jeder Nutzer im Channel wird durch ein `User`-Objekt repräsentiert. Du erhälts
 ### Grundlegende Eigenschaften
 
 ```javascript
-App.onUserJoined = function(user) {
+// Innerhalb von var App = (new function() { ... }());
+this.onUserJoined = function(user) {
     var nick      = user.getNick();           // Nickname
     var userId    = user.getUserId();         // Numerische ID
     var alter     = user.getAge();            // Alter
@@ -129,7 +130,8 @@ user.sendPostMessage('Betreff', 'Nachrichtentext');
 ### PublicMessage – Öffentliche Channel-Nachricht
 
 ```javascript
-App.onPublicMessage = function(publicMessage) {
+// Innerhalb von var App = (new function() { ... }());
+this.onPublicMessage = function(publicMessage) {
     var autor = publicMessage.getAuthor();    // User-Objekt
     var text = publicMessage.getText();       // Verarbeiteter Text
     var rawText = publicMessage.getRawText(); // Original-Text
@@ -140,7 +142,8 @@ App.onPublicMessage = function(publicMessage) {
 ### PrivateMessage – Private Nachricht
 
 ```javascript
-App.onPrivateMessage = function(privateMessage) {
+// Innerhalb von var App = (new function() { ... }());
+this.onPrivateMessage = function(privateMessage) {
     var autor = privateMessage.getAuthor();
     var text = privateMessage.getText();
     autor.sendPrivateMessage('Danke für deine Nachricht!');
@@ -152,7 +155,8 @@ App.onPrivateMessage = function(privateMessage) {
 Wird ausgelöst durch `/me`-Nachrichten:
 
 ```javascript
-App.onPublicActionMessage = function(publicActionMessage) {
+// Innerhalb von var App = (new function() { ... }());
+this.onPublicActionMessage = function(publicActionMessage) {
     var autor = publicActionMessage.getAuthor();
     var text = publicActionMessage.getText();
 };
@@ -184,11 +188,13 @@ Mehr dazu unter [KCode-Formatierung](KCode).
 ## Praxisbeispiel: Begrüßungs-Bot
 
 ```javascript
-App.onInitApp = function() {
-    KnuddelsServer.getDefaultLogger().info('Begrüßungs-Bot gestartet');
-};
+var App = (new function() {
 
-App.onUserJoined = function(user) {
+    this.onAppStart = function() {
+        KnuddelsServer.getDefaultLogger().info('Begrüßungs-Bot gestartet');
+    };
+
+    this.onUserJoined = function(user) {
     var bot = KnuddelsServer.getDefaultBotUser();
     var stunde = new Date().getHours();
     var gruss;
@@ -207,7 +213,9 @@ App.onUserJoined = function(user) {
     user.sendPrivateMessage(
         'Verfügbare Befehle: °>/hilfe|/hilfe<° und °>/regeln|/regeln<°'
     );
-};
+    };
+
+}());
 ```
 
 ---

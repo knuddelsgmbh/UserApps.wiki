@@ -145,7 +145,7 @@ Wenn du JavaScript-Dateien im Frontend mit einem normalen `<script>`-Tag einbind
 
 ### Was passiert mit Nutzerdaten, wenn ein Account gelöscht wird?
 
-Implementiere den `App.onUserDeleted`-Hook, um Nutzerdaten DSGVO-konform zu löschen. Ohne diesen Hook werden Persistence-Daten erst beim nächsten App-Start aufgeräumt. Siehe [App-Lifecycle → Nutzerlöschung](App-Lifecycle#nutzerlöschung-dsgvo).
+Implementiere den `onUserDeleted`-Hook, um Nutzerdaten DSGVO-konform zu löschen. Ohne diesen Hook werden Persistence-Daten erst beim nächsten App-Start aufgeräumt. Siehe [App-Lifecycle → Nutzerlöschung](App-Lifecycle#nutzerlöschung-dsgvo).
 
 ---
 

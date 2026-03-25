@@ -62,29 +62,46 @@ mayBeInstalledBy.2 = DeinNickname.knuddelsDE
 ### 3. main.js – Dein erster Server-Code
 
 ```javascript
-// Wird aufgerufen, wenn die App initialisiert wird
-App.onInitApp = function() {
-    KnuddelsServer.getDefaultLogger().info('App wurde gestartet!');
-};
+var App = (new function() {
 
-// Wird aufgerufen, wenn ein Nutzer den Channel betritt
-App.onUserJoined = function(user) {
-    user.sendPrivateMessage('Willkommen! Gib °>/meineApp|Klick hier<° ein, um die App zu öffnen.');
-};
+    // Wird aufgerufen, wenn die App gestartet wird
+    this.onAppStart = function() {
+        KnuddelsServer.getDefaultLogger().info('App wurde gestartet!');
+    };
 
-// Chat-Befehl zum Öffnen der App
-App.chatCommands.meineApp = function(user, params, func) {
-    var htmlFile = new HTMLFile("index.html", {});
-    var popup = AppContent.popupContent(htmlFile, 400, 300);
-    popup.setResponsive(true);
+    // Wird aufgerufen, wenn ein Nutzer den Channel betritt
+    this.onUserJoined = function(user) {
+        user.sendPrivateMessage('Willkommen! Gib °>/meineApp|Klick hier<° ein, um die App zu öffnen.');
+    };
 
-    if (user.canShowAppViewMode(AppViewMode.Popup)) {
-        user.sendAppContent(popup);
-    } else {
-        user.sendPrivateMessage("Die App kann auf deinem Gerät leider nicht angezeigt werden.");
-    }
-};
+    // Events vom Frontend empfangen
+    this.onEventReceived = function(user, type, data, appContentSession) {
+        if (type === "ping") {
+            if (appContentSession) {
+                appContentSession.sendEvent('pong', { success: true });
+            }
+        }
+    };
+
+    // Chat-Befehle
+    this.chatCommands = {
+        meineApp: function(user, params, func) {
+            var htmlFile = new HTMLFile("index.html", {});
+            var popup = AppContent.popupContent(htmlFile, 400, 300);
+            popup.setResponsive(true);
+
+            if (user.canShowAppViewMode(AppViewMode.Popup)) {
+                user.sendAppContent(popup);
+            } else {
+                user.sendPrivateMessage("Die App kann auf deinem Gerät leider nicht angezeigt werden.");
+            }
+        }
+    };
+
+}());
 ```
+
+> **Wichtig:** Alle Hooks und Chat-Befehle stehen innerhalb von `var App = (new function() { ... }());`. Hooks werden mit `this.` definiert. Mehr dazu unter [App-Lifecycle](App-Lifecycle).
 
 ### 4. www/index.html – Dein erstes Frontend
 
@@ -151,19 +168,9 @@ App.chatCommands.meineApp = function(user, params, func) {
 </html>
 ```
 
-### 5. Server-seitig auf den Ping reagieren
+### 5. Fertig!
 
-Füge in `main.js` folgende Zeile hinzu:
-
-```javascript
-App.onEventReceived = function(user, type, data, appContentSession) {
-    if (type === "ping") {
-        if (appContentSession) {
-            appContentSession.sendEvent('pong', { success: true });
-        }
-    }
-};
-```
+Der `onEventReceived`-Hook in der `main.js` reagiert bereits auf den Ping vom Frontend und sendet ein Pong zurück. Du musst nichts weiter hinzufügen.
 
 ---
 
@@ -181,6 +188,99 @@ App.onEventReceived = function(user, type, data, appContentSession) {
 3. Klicke auf **"App installieren"**
 4. Beim ersten Installieren musst du einen **AppBot** anlegen – gib ihm einen beliebigen Namen
 5. Fertig! Deine App läuft
+
+---
+
+## IDE-Einrichtung: Autovervollständigung für die Knuddels-API
+
+Um in deiner IDE (z.B. Visual Studio Code) **Autovervollständigung, Typ-Informationen und Inline-Dokumentation** für die Knuddels-API zu bekommen, kannst du die offiziellen TypeScript-Typdefinitionen einbinden. Das funktioniert auch, wenn du deinen Server-Code in normalem JavaScript schreibst.
+
+Knuddels stellt die sogenannte **User App Library** bereit – Typdefinitionen für Server- und Client-API. Es gibt zwei Wege, diese einzubinden.
+
+### Variante 1: Typdefinitionen per npm (empfohlen)
+
+Initialisiere in deinem App-Ordner ein npm-Projekt und installiere die Typdefinitionen für **Server** und **Client**:
+
+```bash
+cd meine-app
+npm init -y
+npm install --save-dev @types/knuddels-userapp-backend-api
+npm install --save-dev @types/knuddels-webapp-frontend-api
+```
+
+Das erste Paket liefert Typen für den Server-Code (`main.js`) – also Klassen wie `KnuddelsServer`, `User`, `AppContent`, `Channel` usw. Das zweite Paket liefert Typen für den Client-Code (`www/`) – also das `Client`-Objekt mit `sendEvent`, `addEventListener` etc.
+
+Erstelle dann eine Datei `jsconfig.json` (für JavaScript) oder `tsconfig.json` (für TypeScript) im App-Ordner:
+
+```json
+{
+    "compilerOptions": {
+        "target": "ES5",
+        "checkJs": true,
+        "noEmit": true,
+        "typeRoots": ["./node_modules/@types"]
+    },
+    "include": ["*.js", "www/**/*.js"],
+    "exclude": ["node_modules"]
+}
+```
+
+> **Tipp:** Mit `"checkJs": true` prüft VS Code deinen JavaScript-Code auch auf Typ-Fehler – das hilft, Bugs früh zu erkennen.
+
+Danach erkennt VS Code automatisch Klassen wie `KnuddelsServer`, `User`, `Client` usw. und bietet Autovervollständigung an.
+
+### Variante 2: Library-Dateien manuell einbinden
+
+Falls du npm nicht verwenden möchtest, kannst du die Library-Dateien direkt vom [Knuddels Developer Portal](https://developer.knuddels.de) herunterladen. Dort findest du unter **"Unterstützung für Entwicklungsumgebungen"** vier Dateien:
+
+- **TypeScript (Server)** – `.d.ts`-Datei für die Server-API
+- **JavaScript (Server)** – `.js`-Datei mit JSDoc-Annotationen für die Server-API
+- **TypeScript (Client)** – `.d.ts`-Datei für die Client-API
+- **JavaScript (Client)** – `.js`-Datei mit JSDoc-Annotationen für die Client-API
+
+Lade die passenden Dateien herunter und lege sie in deinem Projektordner ab. In den meisten IDEs (VS Code, WebStorm, IntelliJ) reicht es, die Dateien im Projekt zu haben – die IDE erkennt die Typdefinitionen automatisch. Falls nicht, kannst du sie in deiner IDE manuell als **Library** registrieren (z.B. in WebStorm unter *Settings → Languages & Frameworks → JavaScript → Libraries*).
+
+> **Tipp:** Die `.js`-Varianten mit JSDoc-Annotationen eignen sich, wenn du eine IDE nutzt, die keine TypeScript-Definitionen unterstützt.
+
+### Variante 3: TypeScript mit Kompilierung
+
+Wenn du deinen Server-Code direkt in TypeScript schreiben möchtest, bietet Knuddels ein [Beispiel-Projekt auf GitHub](https://github.com/Knuddels/TypeScript-UserApp-Server):
+
+```bash
+git clone https://github.com/Knuddels/TypeScript-UserApp-Server.git
+cd TypeScript-UserApp-Server
+npm install
+npm run build
+```
+
+Der Build-Prozess kompiliert dein TypeScript zu einer `main.js`, die du wie gewohnt per FTP hochladen kannst.
+
+> **⚠ Wichtig:** Auch bei TypeScript muss das kompilierte JavaScript ES5-kompatibel sein, da der Knuddels-Server die Rhino Engine nutzt. Das Beispiel-Projekt ist bereits entsprechend konfiguriert (`"target": "ES5"` in der `tsconfig.json`).
+
+### Was bringt das konkret?
+
+- **Autovervollständigung** – Tippe `KnuddelsServer.` oder `Client.` und sieh alle verfügbaren Methoden
+- **Parameter-Info** – Erfahre direkt in der IDE, welche Parameter eine Methode erwartet
+- **Fehlerprüfung** – Tippfehler in API-Aufrufen werden sofort markiert
+- **Inline-Dokumentation** – Hover über eine Methode, um ihre Beschreibung zu lesen
+
+### Ordnerstruktur mit IDE-Unterstützung
+
+```
+meine-app/
+├── main.js              # Server-Logik
+├── app.config           # App-Konfiguration
+├── jsconfig.json        # IDE-Konfiguration
+├── package.json         # npm-Abhängigkeiten
+├── node_modules/        # (wird NICHT hochgeladen!)
+│   └── @types/
+│       ├── knuddels-userapp-backend-api/
+│       └── knuddels-webapp-frontend-api/
+└── www/
+    └── index.html
+```
+
+> **⚠ Wichtig:** Lade den `node_modules`-Ordner, `package.json` und `jsconfig.json` **nicht** per FTP hoch. Diese Dateien dienen nur der lokalen Entwicklung. Auf dem Knuddels-Server werden nur `main.js`, `app.config` und der `www/`-Ordner benötigt.
 
 ---
 

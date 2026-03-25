@@ -18,12 +18,12 @@ Der Server-Code reagiert auf Events wie Nachrichten, Nutzer-Beitritte oder Zahlu
 ## Inhaltsverzeichnis
 
 ### Einstieg
-- **[Erste Schritte](Erste-Schritte)** – Voraussetzungen, Einrichtung, deine erste App
+- **[Erste Schritte](Erste-Schritte)** – Voraussetzungen, IDE-Einrichtung, deine erste App
 - **[Projektstruktur](Projektstruktur)** – Dateien, Ordner und `app.config`
 - **[Dev-Server](Dev-Server)** – Entwicklungsumgebung und Testen
 
 ### Kernkonzepte
-- **[App-Lifecycle und Hooks](App-Lifecycle)** – `onInitApp`, `onUserJoined` und Co.
+- **[App-Lifecycle und Hooks](App-Lifecycle)** – `onAppStart`, `onUserJoined` und Co.
 - **[Server-API Grundlagen](Server-API)** – `KnuddelsServer`, `Channel`, `Logger`
 - **[Client-Server-Kommunikation](Client-Server-Kommunikation)** – Events zwischen Frontend und Backend
 
@@ -35,6 +35,10 @@ Der Server-Code reagiert auf Events wie Nachrichten, Nutzer-Beitritte oder Zahlu
 - **[Toplisten](Toplisten)** – Ranglisten und Highscores
 - **[Globale Apps](Globale-Apps)** – Apps im "Apps & Spiele"-Menü
 - **[Externe Server-Kommunikation](Externe-Server)** – HTTP-Requests an externe APIs
+
+### Tutorials
+- **[Tutorials](Tutorials)** – Praxisnahe Schritt-für-Schritt-Anleitungen
+  - [Multiplayer Tic-Tac-Toe mit Bestenliste](Tutorial-Tic-Tac-Toe)
 
 ### Referenz & Hilfe
 - **[Best Practices](Best-Practices)** – Tipps, Limits und häufige Fehler
@@ -53,22 +57,5 @@ Der Server-Code reagiert auf Events wie Nachrichten, Nutzer-Beitritte oder Zahlu
 | Hilfe & Support | [hilfe.knuddels.de](https://hilfe.knuddels.de) |
 
 ---
-
-## Schnellstart
-
-```
-# 1. Projektordner anlegen
-mkdir meine-app
-cd meine-app
-
-# 2. Dateien erstellen
-touch main.js app.config
-mkdir www
-touch www/index.html
-
-# 3. Per FTP auf den Dev-Server hochladen
-
-# 4. Im Channel /apps eingeben und App installieren
-```
 
 Weiter geht's: **[Erste Schritte →](Erste-Schritte)**

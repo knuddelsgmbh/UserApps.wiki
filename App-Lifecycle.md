@@ -4,13 +4,44 @@ Jede UserApp durchläuft einen definierten Lebenszyklus. Über **Hooks** reagier
 
 ---
 
+## Das App-Objekt
+
+Jede UserApp muss ein globales `App`-Objekt definieren. Darin werden alle Hooks und Chat-Befehle registriert. Das Pattern sieht so aus:
+
+```javascript
+var App = (new function() {
+
+    // --- Hooks ---
+    this.onAppStart = function() {
+        // App wurde gestartet
+    };
+
+    // --- Chat-Befehle ---
+    this.chatCommands = {
+        hilfe: function(user, params, func) {
+            user.sendPrivateMessage('Verfügbare Befehle: /hilfe');
+        }
+    };
+
+    // --- Hilfsfunktionen (kein this. nötig) ---
+    function meineHilfsfunktion() {
+        // ...
+    }
+
+}());
+```
+
+> **Wichtig:** Hooks und `chatCommands` werden mit `this.` definiert. Hilfsfunktionen, die nur intern verwendet werden, können als normale `function`-Deklarationen innerhalb des Blocks stehen.
+
+---
+
 ## Lebenszyklus einer App
 
 ```
 App installiert
       │
       ▼
- onInitApp()        ← App wird initialisiert (einmalig)
+ onAppStart()       ← App wird initialisiert (einmalig)
       │
       ▼
  App läuft          ← Events werden verarbeitet
@@ -25,16 +56,18 @@ Die App läuft, solange der Channel existiert und die App installiert ist. Bei e
 
 ## Alle verfügbaren Hooks
 
+In den folgenden Beispielen wird nur der jeweilige Hook gezeigt. Alle Hooks gehören **innerhalb** des `var App = (new function() { ... }());`-Blocks und verwenden `this.`.
+
 ### App-Lifecycle-Hooks
 
 ```javascript
 // Wird einmalig beim Start der App aufgerufen
-App.onInitApp = function() {
+this.onAppStart = function() {
     KnuddelsServer.getDefaultLogger().info('App gestartet!');
 };
 
 // Wird beim Herunterfahren der App aufgerufen
-App.onShutdownApp = function() {
+this.onShutdownApp = function() {
     KnuddelsServer.getDefaultLogger().info('App wird gestoppt...');
 };
 ```
@@ -43,14 +76,14 @@ App.onShutdownApp = function() {
 
 ```javascript
 // Nutzer betritt den Channel
-App.onUserJoined = function(user) {
+this.onUserJoined = function(user) {
     KnuddelsServer.getDefaultBotUser().sendPublicMessage(
         'Willkommen, ' + user.getProfileLink() + '!'
     );
 };
 
 // Nutzer verlässt den Channel
-App.onUserLeft = function(user) {
+this.onUserLeft = function(user) {
     KnuddelsServer.getDefaultLogger().info(user.getNick() + ' hat den Channel verlassen.');
 };
 ```
@@ -59,26 +92,26 @@ App.onUserLeft = function(user) {
 
 ```javascript
 // Öffentliche Nachricht im Channel
-App.onPublicMessage = function(publicMessage) {
+this.onPublicMessage = function(publicMessage) {
     var text = publicMessage.getText();
     var author = publicMessage.getAuthor();
     // Nachricht verarbeiten...
 };
 
 // Private Nachricht an den Bot
-App.onPrivateMessage = function(privateMessage) {
+this.onPrivateMessage = function(privateMessage) {
     var text = privateMessage.getText();
     var author = privateMessage.getAuthor();
     author.sendPrivateMessage('Du hast geschrieben: ' + text);
 };
 
 // Öffentliche Action-Nachricht (z.B. "/me tanzt")
-App.onPublicActionMessage = function(publicActionMessage) {
+this.onPublicActionMessage = function(publicActionMessage) {
     // ...
 };
 
 // Öffentliche Event-Nachricht
-App.onPublicEventMessage = function(publicEventMessage) {
+this.onPublicEventMessage = function(publicEventMessage) {
     // ...
 };
 ```
@@ -87,23 +120,23 @@ App.onPublicEventMessage = function(publicEventMessage) {
 
 ```javascript
 // Bevor ein Nutzer Knuddel an die App sendet
-App.onBeforeKnuddelReceived = function(knuddelTransfer) {
+this.onBeforeKnuddelReceived = function(knuddelTransfer) {
     // Return true um den Transfer zu akzeptieren, false um abzulehnen
     return true;
 };
 
 // Nachdem Knuddel empfangen wurden
-App.onKnuddelReceived = function(sender, receiver, knuddelAmount, transferReason) {
+this.onKnuddelReceived = function(sender, receiver, knuddelAmount, transferReason) {
     sender.sendPrivateMessage('Danke für ' + knuddelAmount.asNumber() + ' Knuddel!');
 };
 
 // Wenn das App-Konto Knuddel empfängt
-App.onAccountReceivedKnuddel = function(sender, receiver, knuddelAmount, transferReason) {
+this.onAccountReceivedKnuddel = function(sender, receiver, knuddelAmount, transferReason) {
     // ...
 };
 
 // Wenn eine Knuddel-Kauftransaktion abgeschlossen ist
-App.onAccountChangedKnuddelAmount = function(user, knuddelAmountOld, knuddelAmountNew) {
+this.onAccountChangedKnuddelAmount = function(user, knuddelAmountOld, knuddelAmountNew) {
     // ...
 };
 ```
@@ -112,7 +145,7 @@ App.onAccountChangedKnuddelAmount = function(user, knuddelAmountOld, knuddelAmou
 
 ```javascript
 // Events vom Frontend empfangen
-App.onEventReceived = function(user, type, data, appContentSession) {
+this.onEventReceived = function(user, type, data, appContentSession) {
     if (type === "buttonClicked") {
         // data enthält die vom Client gesendeten Daten
         appContentSession.sendEvent('response', { status: 'ok' });
@@ -125,7 +158,7 @@ App.onEventReceived = function(user, type, data, appContentSession) {
 Wenn ein Nutzer seinen Account löscht, wird dieser Hook aufgerufen. Hier solltest du alle gespeicherten Nutzerdaten bereinigen:
 
 ```javascript
-App.onUserDeleted = function(userId) {
+this.onUserDeleted = function(userId) {
     // Nutzerdaten aus der App-Persistence entfernen
     KnuddelsServer.getPersistence().deleteString('user_' + userId);
     KnuddelsServer.getDefaultLogger().info('Daten für User ' + userId + ' gelöscht.');
@@ -138,7 +171,7 @@ App.onUserDeleted = function(userId) {
 
 ```javascript
 // Event von einer anderen App empfangen
-App.onAppEventReceived = function(appInstance, type, data) {
+this.onAppEventReceived = function(appInstance, type, data) {
     KnuddelsServer.getDefaultLogger().info(
         'Event von ' + appInstance.getAppInfo().getAppName() + ': ' + type
     );
@@ -149,25 +182,65 @@ App.onAppEventReceived = function(appInstance, type, data) {
 
 ## Chat-Befehle definieren
 
-Chat-Befehle werden als Funktionen auf `App.chatCommands` definiert:
+Chat-Befehle werden als Objekt auf `this.chatCommands` definiert:
 
 ```javascript
-// Befehl: /hilfe
-App.chatCommands.hilfe = function(user, params, func) {
-    user.sendPrivateMessage('Verfügbare Befehle: /hilfe, /start, /stats');
-};
+this.chatCommands = {
+    // Befehl: /hilfe
+    hilfe: function(user, params, func) {
+        user.sendPrivateMessage('Verfügbare Befehle: /hilfe, /start, /stats');
+    },
 
-// Befehl: /start mit Parametern
-App.chatCommands.start = function(user, params, func) {
-    if (params.length === 0) {
-        user.sendPrivateMessage('Bitte gib einen Spielmodus an: /start schnell oder /start normal');
-        return;
+    // Befehl: /start mit Parametern
+    start: function(user, params, func) {
+        if (params.length === 0) {
+            user.sendPrivateMessage('Bitte gib einen Spielmodus an: /start schnell oder /start normal');
+            return;
+        }
+        user.sendPrivateMessage('Spiel startet im Modus: ' + params);
     }
-    user.sendPrivateMessage('Spiel startet im Modus: ' + params);
 };
 ```
 
 > **Hinweis:** Der Befehlsname wird automatisch kleingeschrieben. `/Hilfe`, `/hilfe` und `/HILFE` rufen alle dieselbe Funktion auf.
+
+---
+
+## Vollständiges Beispiel
+
+So sieht eine vollständige `main.js` mit mehreren Hooks und Chat-Befehlen aus:
+
+```javascript
+var App = (new function() {
+
+    this.onAppStart = function() {
+        KnuddelsServer.getDefaultLogger().info('App gestartet!');
+    };
+
+    this.onShutdownApp = function() {
+        KnuddelsServer.getDefaultLogger().info('App wird gestoppt...');
+    };
+
+    this.onUserJoined = function(user) {
+        KnuddelsServer.getDefaultBotUser().sendPublicMessage(
+            'Willkommen, ' + user.getProfileLink() + '!'
+        );
+    };
+
+    this.onEventReceived = function(user, type, data, appContentSession) {
+        if (type === 'ping') {
+            appContentSession.sendEvent('pong', { success: true });
+        }
+    };
+
+    this.chatCommands = {
+        hilfe: function(user, params, func) {
+            user.sendPrivateMessage('Verfügbare Befehle: /hilfe');
+        }
+    };
+
+}());
+```
 
 ---
 

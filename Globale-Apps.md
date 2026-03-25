@@ -41,7 +41,8 @@ function startGApp() {
     globalAppInstance = KnuddelsServer.getAppAccess().registerGlobalApp(globalAppConfig);
 }
 
-App.onInitApp = function() {
+// Innerhalb von var App = (new function() { ... }());
+this.onAppStart = function() {
     startGApp();
 };
 ```

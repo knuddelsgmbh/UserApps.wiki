@@ -75,26 +75,29 @@ var domains = extServer.getAllAccessibleDomains();
 ## Praxisbeispiel: Wetter-App
 
 ```javascript
-App.chatCommands.wetter = function(user, params, func) {
-    if (!params || params.trim().length === 0) {
-        user.sendPrivateMessage('Bitte gib eine Stadt an: /wetter Berlin');
-        return;
-    }
-
-    var stadt = params.trim();
-    var extServer = KnuddelsServer.getExternalServerAccess();
-
-    extServer.getURL('https://api.example.com/weather?city=' + encodeURIComponent(stadt), {
-        onSuccess: function(responseData) {
-            var daten = JSON.parse(responseData);
-            user.sendPrivateMessage(
-                'Wetter in ' + stadt + ': ' + daten.temp + '°C, ' + daten.description
-            );
-        },
-        onFailure: function() {
-            user.sendPrivateMessage('Konnte Wetterdaten für ' + stadt + ' nicht abrufen.');
+// Innerhalb von var App = (new function() { ... }());
+this.chatCommands = {
+    wetter: function(user, params, func) {
+        if (!params || params.trim().length === 0) {
+            user.sendPrivateMessage('Bitte gib eine Stadt an: /wetter Berlin');
+            return;
         }
-    });
+
+        var stadt = params.trim();
+        var extServer = KnuddelsServer.getExternalServerAccess();
+
+        extServer.getURL('https://api.example.com/weather?city=' + encodeURIComponent(stadt), {
+            onSuccess: function(responseData) {
+                var daten = JSON.parse(responseData);
+                user.sendPrivateMessage(
+                    'Wetter in ' + stadt + ': ' + daten.temp + '°C, ' + daten.description
+                );
+            },
+            onFailure: function() {
+                user.sendPrivateMessage('Konnte Wetterdaten für ' + stadt + ' nicht abrufen.');
+            }
+        });
+    }
 };
 ```
 
