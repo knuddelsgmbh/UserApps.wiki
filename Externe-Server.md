@@ -30,7 +30,7 @@ extServer.getURL('https://api.example.com/data', {
 
 ```javascript
 extServer.postURL('https://api.example.com/submit', {
-    data: JSON.stringify({ name: 'Test', value: 42 }),
+    data: { name: 'Test', value: 42 },
     onSuccess: function(responseData, externalServerResponse) {
         var result = JSON.parse(responseData);
         // Ergebnis verarbeiten...
@@ -45,7 +45,7 @@ extServer.postURL('https://api.example.com/submit', {
 
 ```javascript
 extServer.postURL('https://api.example.com/data', {
-    data: 'query=test&format=json',
+    data: { query: 'test', format: 'json' },
     onSuccess: function(responseData) {
         // ...
     },
@@ -55,7 +55,7 @@ extServer.postURL('https://api.example.com/data', {
 });
 ```
 
-> **Hinweis:** Die `postURL`-Methode unterstützt keinen `headers`-Parameter. Daten werden als `application/x-www-form-urlencoded` gesendet. Für JSON-Daten kannst du den JSON-String als `data` übergeben.
+> **Hinweis:** Der `data`-Parameter erwartet ein JSON-Objekt, keinen String. Die `postURL`-Methode unterstützt keinen `headers`-Parameter.
 
 ---
 

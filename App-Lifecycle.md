@@ -131,11 +131,6 @@ this.onKnuddelReceived = function(sender, receiver, knuddelAmount, transferReaso
     sender.sendPrivateMessage('Danke für ' + knuddelAmount.asNumber() + ' Knuddel!');
 };
 
-// Wenn das App-Konto Knuddel empfängt
-this.onAccountReceivedKnuddel = function(sender, receiver, knuddelAmount, transferReason) {
-    // ...
-};
-
 // Wenn sich der Knuddel-Betrag eines Nutzers ändert
 this.onKnuddelAmountChanged = function(user, knuddelAmountOld, knuddelAmountNew) {
     // ...

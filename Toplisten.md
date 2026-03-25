@@ -72,11 +72,9 @@ user.getPersistence().addNumber('points', 50);
 ```javascript
 var toplist = KnuddelsServer.getToplistAccess().getToplist('level');
 
-// Label eines bestimmten Nutzers
+// Label eines bestimmten Nutzers (User-Objekt oder userId)
 var label = toplist.getLabel(user);  // z.B. "Experte"
-
-// Label für einen bestimmten Punktestand
-var labelFuer750 = toplist.getLabelFromPoints(750);  // z.B. "Experte"
+var labelById = toplist.getLabel(12345);  // Auch per userId möglich
 ```
 
 ---
