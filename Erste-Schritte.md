@@ -85,7 +85,7 @@ var App = (new function() {
 
     // Chat-Befehle
     this.chatCommands = {
-        meineApp: function(user, params, func) {
+        meineApp: function(user, params, command) {
             var htmlFile = new HTMLFile("index.html", {});
             var popup = AppContent.popupContent(htmlFile, 400, 300);
             popup.setResponsive(true);

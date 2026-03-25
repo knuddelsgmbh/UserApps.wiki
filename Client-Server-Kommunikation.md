@@ -26,7 +26,7 @@ Bevor Client-Server-Kommunikation stattfinden kann, musst du dem Nutzer ein HTML
 ```javascript
 // Servercode (innerhalb von var App = (new function() { ... }());)
 this.chatCommands = {
-    openApp: function(user, params, func) {
+    openApp: function(user, params, command) {
         // pageData: initiale Daten, die an den Client geschickt werden
         var pageData = {
             username: user.getNick(),
@@ -169,7 +169,7 @@ Du kannst reagieren, wenn ein Nutzer das App-Fenster schließt:
 ```javascript
 // Servercode (innerhalb von var App = (new function() { ... }());)
 this.chatCommands = {
-    openApp: function(user, params, func) {
+    openApp: function(user, params, command) {
         var htmlFile = new HTMLFile("index.html", {});
         var popup = AppContent.popupContent(htmlFile, 480, 720);
 

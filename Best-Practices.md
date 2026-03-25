@@ -137,7 +137,7 @@ this.onAppStart = function() {
     }
 };
 
-this.onShutdownApp = function() {
+this.onShutdown = function() {
     // Aktuellen Zustand sichern
     KnuddelsServer.getPersistence().setObject('lastState', getCurrentState());
 };

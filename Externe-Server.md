@@ -17,7 +17,7 @@ extServer.getAllAccessibleDomains();  // Verfügbare Domains abrufen
 
 extServer.getURL('https://api.example.com/data', {
     onSuccess: function(responseData, externalServerResponse) {
-        var statusCode = externalServerResponse.getStatusCode();
+        var statusCode = externalServerResponse.getResponseCode();
         KnuddelsServer.getDefaultLogger().info('Antwort: ' + responseData);
     },
     onFailure: function(responseData, externalServerResponse) {
@@ -41,15 +41,11 @@ extServer.postURL('https://api.example.com/submit', {
 });
 ```
 
-### Request mit Headers
+### POST mit Daten
 
 ```javascript
 extServer.postURL('https://api.example.com/data', {
-    data: JSON.stringify({ query: 'test' }),
-    headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer DEIN_TOKEN'
-    },
+    data: 'query=test&format=json',
     onSuccess: function(responseData) {
         // ...
     },
@@ -58,6 +54,8 @@ extServer.postURL('https://api.example.com/data', {
     }
 });
 ```
+
+> **Hinweis:** Die `postURL`-Methode unterstützt keinen `headers`-Parameter. Daten werden als `application/x-www-form-urlencoded` gesendet. Für JSON-Daten kannst du den JSON-String als `data` übergeben.
 
 ---
 
@@ -77,7 +75,7 @@ var domains = extServer.getAllAccessibleDomains();
 ```javascript
 // Innerhalb von var App = (new function() { ... }());
 this.chatCommands = {
-    wetter: function(user, params, func) {
+    wetter: function(user, params, command) {
         if (!params || params.trim().length === 0) {
             user.sendPrivateMessage('Bitte gib eine Stadt an: /wetter Berlin');
             return;

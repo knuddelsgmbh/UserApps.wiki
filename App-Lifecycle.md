@@ -18,7 +18,7 @@ var App = (new function() {
 
     // --- Chat-Befehle ---
     this.chatCommands = {
-        hilfe: function(user, params, func) {
+        hilfe: function(user, params, command) {
             user.sendPrivateMessage('Verfügbare Befehle: /hilfe');
         }
     };
@@ -47,7 +47,7 @@ App installiert
  App läuft          ← Events werden verarbeitet
       │
       ▼
- onShutdownApp()    ← App wird gestoppt
+ onShutdown()       ← App wird gestoppt
 ```
 
 Die App läuft, solange der Channel existiert und die App installiert ist. Bei einem Server-Neustart oder App-Update wird die App heruntergefahren und neu gestartet.
@@ -67,7 +67,7 @@ this.onAppStart = function() {
 };
 
 // Wird beim Herunterfahren der App aufgerufen
-this.onShutdownApp = function() {
+this.onShutdown = function() {
     KnuddelsServer.getDefaultLogger().info('App wird gestoppt...');
 };
 ```
@@ -121,8 +121,9 @@ this.onPublicEventMessage = function(publicEventMessage) {
 ```javascript
 // Bevor ein Nutzer Knuddel an die App sendet
 this.onBeforeKnuddelReceived = function(knuddelTransfer) {
-    // Return true um den Transfer zu akzeptieren, false um abzulehnen
-    return true;
+    // Transfer akzeptieren oder ablehnen
+    knuddelTransfer.accept();
+    // Oder: knuddelTransfer.reject('Grund für Ablehnung');
 };
 
 // Nachdem Knuddel empfangen wurden
@@ -135,8 +136,8 @@ this.onAccountReceivedKnuddel = function(sender, receiver, knuddelAmount, transf
     // ...
 };
 
-// Wenn eine Knuddel-Kauftransaktion abgeschlossen ist
-this.onAccountChangedKnuddelAmount = function(user, knuddelAmountOld, knuddelAmountNew) {
+// Wenn sich der Knuddel-Betrag eines Nutzers ändert
+this.onKnuddelAmountChanged = function(user, knuddelAmountOld, knuddelAmountNew) {
     // ...
 };
 ```
@@ -158,9 +159,11 @@ this.onEventReceived = function(user, type, data, appContentSession) {
 Wenn ein Nutzer seinen Account löscht, wird dieser Hook aufgerufen. Hier solltest du alle gespeicherten Nutzerdaten bereinigen:
 
 ```javascript
-this.onUserDeleted = function(userId) {
-    // Nutzerdaten aus der App-Persistence entfernen
-    KnuddelsServer.getPersistence().deleteString('user_' + userId);
+this.onUserDeleted = function(userId, userPersistence) {
+    // Nutzerdaten aus der UserPersistence entfernen
+    userPersistence.deleteAllNumbers();
+    userPersistence.deleteAllStrings();
+    userPersistence.deleteAllObjects();
     KnuddelsServer.getDefaultLogger().info('Daten für User ' + userId + ' gelöscht.');
 };
 ```
@@ -187,12 +190,12 @@ Chat-Befehle werden als Objekt auf `this.chatCommands` definiert:
 ```javascript
 this.chatCommands = {
     // Befehl: /hilfe
-    hilfe: function(user, params, func) {
+    hilfe: function(user, params, command) {
         user.sendPrivateMessage('Verfügbare Befehle: /hilfe, /start, /stats');
     },
 
     // Befehl: /start mit Parametern
-    start: function(user, params, func) {
+    start: function(user, params, command) {
         if (params.length === 0) {
             user.sendPrivateMessage('Bitte gib einen Spielmodus an: /start schnell oder /start normal');
             return;
@@ -217,7 +220,7 @@ var App = (new function() {
         KnuddelsServer.getDefaultLogger().info('App gestartet!');
     };
 
-    this.onShutdownApp = function() {
+    this.onShutdown = function() {
         KnuddelsServer.getDefaultLogger().info('App wird gestoppt...');
     };
 
@@ -234,7 +237,7 @@ var App = (new function() {
     };
 
     this.chatCommands = {
-        hilfe: function(user, params, func) {
+        hilfe: function(user, params, command) {
             user.sendPrivateMessage('Verfügbare Befehle: /hilfe');
         }
     };

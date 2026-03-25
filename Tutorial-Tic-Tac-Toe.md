@@ -81,12 +81,11 @@ this.onAppStart = function() {
     // Bestenliste (Toplist) anlegen
     var toplistAccess = KnuddelsServer.getToplistAccess();
     toplistAccess.createOrUpdateToplist('ttt_siege', 'Tic-Tac-Toe Siege', {
-        displayType: ToplistDisplayType.Value,
         ascending: false
     });
 };
 
-this.onShutdownApp = function() {
+this.onShutdown = function() {
     // Aufräumen beim Beenden
     warteschlange = null;
     aktuellesSpiel = null;
@@ -113,15 +112,15 @@ Spieler sollen über Chat-Befehle mit der App interagieren können. Füge diesen
 
 this.chatCommands = {
     // /ttt – Öffnet die App
-    ttt: function(user, params, func) {
+    ttt: function(user, params, command) {
         oeffneApp(user);
     },
     // /tttplay – Spiel beitreten oder Warteschlange betreten
-    tttplay: function(user, params, func) {
+    tttplay: function(user, params, command) {
         spielBeitreten(user);
     },
     // /ttttop – Bestenliste anzeigen
-    ttttop: function(user, params, func) {
+    ttttop: function(user, params, command) {
         oeffneApp(user);
     }
 };

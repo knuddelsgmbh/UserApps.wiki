@@ -13,7 +13,6 @@ this.onAppStart = function() {
 
     // Toplist basierend auf dem UserPersistence-Key "points"
     toplistAccess.createOrUpdateToplist('points', 'Highscore', {
-        displayType: ToplistDisplayType.Value,   // Zeigt den Zahlenwert
         ascending: false                          // Höchster Wert zuerst
     });
 };
@@ -25,7 +24,6 @@ Du kannst Punktebereichen Labels zuordnen:
 
 ```javascript
 toplistAccess.createOrUpdateToplist('level', 'Erfahrungsstufe', {
-    displayType: ToplistDisplayType.Label,
     labelMapping: {
         0: 'Anfänger',
         100: 'Fortgeschrittener',

@@ -159,7 +159,7 @@ UserApps laufen sowohl auf Desktop als auch auf mobilen Geräten. Empfehlungen:
 ```javascript
 // Servercode (innerhalb von var App = (new function() { ... }());)
 this.chatCommands = {
-    menu: function(user, params, func) {
+    menu: function(user, params, command) {
         openPage(user, 'menu.html', { name: user.getNick() });
     }
 };

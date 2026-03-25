@@ -17,7 +17,7 @@ Ein Nutzer kann freiwillig Knuddel an die App transferieren:
 ```javascript
 // Servercode – Nutzer sendet Knuddel an die App
 // "Spende" ist der Anzeigetext für den Transfer
-var knuddelAmount = 2;
+var knuddelAmount = new KnuddelAmount(2);
 user.transferKnuddelToApp(knuddelAmount, 'Spende', {
     onError: function(message) {
         user.sendPrivateMessage("Bezahlung fehlgeschlagen. " + message);
@@ -34,8 +34,9 @@ user.transferKnuddelToApp(knuddelAmount, 'Spende', {
 // Bevor der Transfer durchgeführt wird (optional: ablehnen)
 // Innerhalb von var App = (new function() { ... }());
 this.onBeforeKnuddelReceived = function(knuddelTransfer) {
-    // true = akzeptieren, false = ablehnen
-    return true;
+    // Transfer akzeptieren oder ablehnen
+    knuddelTransfer.accept();
+    // Oder: knuddelTransfer.reject('Grund für Ablehnung');
 };
 
 // Nach erfolgreichem Transfer
