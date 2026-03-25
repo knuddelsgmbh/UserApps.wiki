@@ -165,7 +165,7 @@ this.onUserDeleted = function(userId) {
 };
 ```
 
-> **Wichtig:** Wenn deine App `onUserDeleted` implementiert, werden Persistence-Daten und Accessibility gelöschter Nutzer automatisch bereinigt. Ohne diesen Hook wird die Löschung gedrosselt und erst beim nächsten App-Start nachgeholt.
+> **Wichtig:** Wenn deine App `onUserDeleted` implementiert, werden Persistence-Daten und der Zugriff auf gespeicherte Nutzerdaten gelöschter Nutzer automatisch bereinigt. Ohne diesen Hook wird die Bereinigung gedrosselt und erst beim nächsten App-Start nachgeholt.
 
 ### Inter-App-Hooks
 

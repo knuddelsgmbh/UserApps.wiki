@@ -63,7 +63,7 @@ extServer.postURL('https://api.example.com/data', {
 
 ## Domain-Freigabe
 
-Externe Requests sind nur an **freigegebene Domains** möglich. Standardmäßig sind bestimmte öffentliche APIs erreichbar. Für eigene Domains muss eine Freigabe beantragt werden.
+Externe Requests sind nur an **freigegebene Domains** möglich. Welche Domains für deine App freigeschaltet sind, kannst du programmatisch abfragen. Für eigene Domains muss eine Freigabe beantragt werden.
 
 ```javascript
 // Alle freigegebenen Domains auflisten

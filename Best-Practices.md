@@ -151,7 +151,11 @@ Für die meisten Apps ist es üblich, das Frontend zu öffnen, wenn ein Nutzer d
 // Innerhalb von var App = (new function() { ... }());
 this.onUserJoined = function(user) {
     if (user.canShowAppViewMode(AppViewMode.Popup)) {
-        var htmlFile = new HTMLFile("index.html", getPageData(user));
+        var pageData = {
+            username: user.getNick(),
+            alter: user.getAge()
+        };
+        var htmlFile = new HTMLFile("index.html", pageData);
         var popup = AppContent.popupContent(htmlFile, 480, 720);
         popup.setResponsive(true);
         user.sendAppContent(popup);

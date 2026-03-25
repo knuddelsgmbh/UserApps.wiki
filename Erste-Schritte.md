@@ -255,7 +255,7 @@ npm run build
 
 Der Build-Prozess kompiliert dein TypeScript zu einer `main.js`, die du wie gewohnt per FTP hochladen kannst.
 
-> **⚠ Wichtig:** Auch bei TypeScript muss das kompilierte JavaScript ES5-kompatibel sein, da der Knuddels-Server die Rhino Engine nutzt. Das Beispiel-Projekt ist bereits entsprechend konfiguriert (`"target": "ES5"` in der `tsconfig.json`).
+> **Wichtig:** Auch bei TypeScript muss das kompilierte JavaScript ES5-kompatibel sein, da der Knuddels-Server die Rhino Engine nutzt. Das Beispiel-Projekt ist bereits entsprechend konfiguriert (`"target": "ES5"` in der `tsconfig.json`).
 
 ### Was bringt das konkret?
 
@@ -280,7 +280,7 @@ meine-app/
     └── index.html
 ```
 
-> **⚠ Wichtig:** Lade den `node_modules`-Ordner, `package.json` und `jsconfig.json` **nicht** per FTP hoch. Diese Dateien dienen nur der lokalen Entwicklung. Auf dem Knuddels-Server werden nur `main.js`, `app.config` und der `www/`-Ordner benötigt.
+> **Wichtig:** Lade den `node_modules`-Ordner, `package.json` und `jsconfig.json` **nicht** per FTP hoch. Diese Dateien dienen nur der lokalen Entwicklung. Auf dem Knuddels-Server werden nur `main.js`, `app.config` und der `www/`-Ordner benötigt.
 
 ---
 

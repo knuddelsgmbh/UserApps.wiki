@@ -28,7 +28,7 @@ KnuddelsServer.require('utils.js');
 KnuddelsServer.require('commands.js');
 ```
 
-> **⚠ Wichtig:** Auf dem Server läuft die **Rhino Engine 1.7.15**. Das bedeutet: **Kein ES6+** auf der Serverseite! Verwende `var` statt `let`/`const`, keine Arrow-Functions, kein Template-Literal-Syntax, keine Promises. Im Frontend (www/) kannst du moderenes JavaScript verwenden.
+> **Wichtig:** Auf dem Server läuft die **Rhino Engine 1.9.1** im ES6-Modus. Viele ES6-Funktionen werden unterstützt, aber nicht der vollständige Standard. Informationen zur Kompatibilität findest du in der [Rhino-Kompatibilitätstabelle](https://mozilla.github.io/rhino/compat/engines.html). Im Frontend (`www/`) kannst du modernes JavaScript verwenden, da es im Browser des Clients läuft.
 
 ---
 

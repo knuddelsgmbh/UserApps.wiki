@@ -60,7 +60,7 @@ user.sendAppContent(header);
 
 > **Headerbar-Hinweise:**
 > - Die Höhe ist auf **20–500 px** limitiert, die Breite wird ignoriert (immer volle Breite)
-> - Im HTMLChat scheint der Channel-Hintergrund durch die Headerbar durch. Setze immer eine Hintergrund-Farbe auf `<body>`, um das zu verhindern.
+> - Im HTMLChat scheint der Channel-Hintergrund durch die Headerbar hindurch. Setze daher immer eine Hintergrund-Farbe auf `<body>`, um das zu verhindern.
 
 ---
 

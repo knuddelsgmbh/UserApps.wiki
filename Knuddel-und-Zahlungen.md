@@ -93,10 +93,10 @@ sendKnuddel(user, 1.25, "Gewinn aus dem Quiz");
 ### Transfer-Anzeigetypen
 
 ```javascript
-KnuddelTransferDisplayType.Private  // Nur der Empfänger sieht es
-KnuddelTransferDisplayType.Post     // Als Post-Nachricht
-KnuddelTransferDisplayType.Public   // Öffentlich im Channel
-KnuddelTransferDisplayType.Silent   // Keine Anzeige
+KnuddelTransferDisplayType.Private  // Empfänger erhält eine private Nachricht (/p) mit Transfer-Info
+KnuddelTransferDisplayType.Post     // Empfänger erhält eine Post-Nachricht (/m) mit Transfer-Info
+KnuddelTransferDisplayType.Public   // Transfer wird öffentlich im Channel angezeigt
+KnuddelTransferDisplayType.Silent   // Keine Benachrichtigung – der Transfer erfolgt still
 ```
 
 ---

@@ -207,7 +207,7 @@ directConnection = knuddelsDE
 
 **Vorteile:** Schnellere Datenübertragung, größere Datenmengen möglich
 
-**Nachteile:** Manche Nutzer haben Probleme damit (App schließt sich, öffnet sich nicht). Verwende Direct Connection nur, wenn niedrige Latenz oder große Datenmengen wirklich nötig sind.
+**Hinweis:** Einzelne Entwickler haben von vereinzelten Verbindungsproblemen mit Direct Connection berichtet (App öffnet sich nicht oder schließt sich unerwartet). In der Praxis funktioniert Direct Connection bei den meisten Apps zuverlässig – auch bei großen UserApps mit vielen Nutzern. Wenn du es aktivierst, teste die App gründlich auf verschiedenen Geräten.
 
 ---
 
