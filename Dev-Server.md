@@ -18,8 +18,8 @@ Knuddels stellt einen eigenen **Entwicklungsserver (Dev-Server)** bereit, auf de
 
 Du erreichst den Dev-Server über die verschiedenen Knuddels-Clients:
 
-- **Desktop App** – Serverwahl beim Login (wähle "knuddelsDEV")
-- **Web-Client** – Über die entsprechende Dev-URL
+- **Desktop App** – Gib im Chat `/apps login` ein um eine DEV-Instanz des Clients anzulegen.
+- **Web-Client** – Über die entsprechende Dev-URL (https://devapp.knuddels.de/)
 
 Die FTP-Zugangsdaten für den Dev-Server werden zusammen mit den regulären Zugangsdaten bei der Entwickler-Registrierung bereitgestellt.
 
