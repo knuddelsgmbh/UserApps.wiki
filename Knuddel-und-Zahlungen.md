@@ -28,26 +28,6 @@ user.transferKnuddelToApp(knuddelAmount, 'Spende', {
 });
 ```
 
-### Hooks für Knuddel-Empfang
-
-```javascript
-// Bevor der Transfer durchgeführt wird (optional: ablehnen)
-// Innerhalb von var App = { ... };
-onBeforeKnuddelReceived: function(knuddelTransfer) {
-    // Transfer akzeptieren oder ablehnen
-    knuddelTransfer.accept();
-    // Oder: knuddelTransfer.reject('Grund für Ablehnung');
-},
-
-// Nach erfolgreichem Transfer
-// Innerhalb von var App = { ... };
-onKnuddelReceived: function(sender, receiver, knuddelAmount, transferReason) {
-    KnuddelsServer.getDefaultLogger().info(
-        sender.getNick() + ' hat ' + knuddelAmount.asNumber() + ' Knuddel gesendet'
-    );
-},
-```
-
 ---
 
 ## Knuddel auszahlen (App → Nutzer)
@@ -114,29 +94,6 @@ var botKnuddel = bot.getKnuddelAmount().asNumber();
 var userAccount = user.getKnuddelAccount();
 var kontostand = userAccount.getKnuddelAmount().asNumber();
 ```
-
----
-
-## KnuddelAccount (Legacy)
-
-> **Hinweis:** Die `KnuddelAccount`-Klasse und das zugehörige Steuersystem sind **deprecated**. `getTaxRate()` gibt inzwischen immer 0 zurück — Steuern werden bei Knuddel-Transfers nicht mehr erhoben. Neue Apps müssen sich darum nicht mehr kümmern.
-
-Für **neue Apps** reicht der einfache Workflow mit `transferKnuddelToApp` und `BotUser.transferKnuddel`:
-
-```javascript
-// Nutzer zahlt ein
-// Innerhalb von var App = { ... };
-onKnuddelReceived: function(sender, receiver, knuddelAmount, transferReason) {
-    sender.sendPrivateMessage('Danke für ' + knuddelAmount.asNumber() + ' Knuddel!');
-},
-
-// App zahlt aus
-KnuddelsServer.getDefaultBotUser().transferKnuddel(user, new KnuddelAmount(5), {
-    displayReasonText: 'Dein Gewinn!'
-});
-```
-
-Bestehende Apps, die noch `onAccountReceivedKnuddel` oder `KnuddelAccount.use()` nutzen, funktionieren weiterhin, sollten aber bei Gelegenheit auf den einfacheren Workflow migriert werden.
 
 ---
 

@@ -71,7 +71,7 @@ logger.error('Fehler aufgetreten!'); // Fehler
 logger.fatal('Kritischer Fehler!');  // Schwerwiegend
 ```
 
-Die Log-Ausgaben sind im App-Log sichtbar, das du über `/apps` im Channel einsehen kannst.
+Die Log-Ausgaben sind im App-Log sichtbar, das du über `/apps` im Channel einsehen kannst. Über `/apps` kannst du auch einstellen, welche Log-Level du im Channel sehen möchtest.
 
 → [Logger-Dokumentation](https://developer.knuddels.de/docs/classes/Logger.html)
 
@@ -177,18 +177,17 @@ Die API ist in folgende Module gegliedert:
 
 | Modul | Beschreibung |
 |---|---|
-| [Core](https://developer.knuddels.de/docs/modules/Core.html) | Kernklassen: App, KnuddelsServer, Logger |
-| [User](https://developer.knuddels.de/docs/modules/User.html) | User, BotUser, UserAccess |
-| [Channel](https://developer.knuddels.de/docs/modules/Channel.html) | Channel, ChannelConfiguration |
-| [HTMLUI](https://developer.knuddels.de/docs/modules/HTMLUI.html) | AppContent, HTMLFile, AppViewMode |
-| [Persistence](https://developer.knuddels.de/docs/modules/Persistence.html) | AppPersistence, UserPersistence |
-| [Knuddel](https://developer.knuddels.de/docs/modules/Knuddel.html) | KnuddelAmount, KnuddelAccount |
-| [Payment](https://developer.knuddels.de/docs/modules/Payment.html) | PaymentAccess, KnuddelShop |
-| [Toplist](https://developer.knuddels.de/docs/modules/Toplist.html) | ToplistAccess, Toplist |
-| [GlobalApps](https://developer.knuddels.de/docs/modules/GlobalApps.html) | GlobalAppConfig, GlobalAppInstance |
-| [ExternalServerAccess](https://developer.knuddels.de/docs/modules/ExternalServerAccess.html) | HTTP-Requests |
-| [Dice](https://developer.knuddels.de/docs/modules/Dice.html) | Würfelfunktionen |
-| [WebHooks](https://developer.knuddels.de/docs/modules/WebHooks.html) | WebHook-Integration (Beta) |
+| [Core](https://developer.knuddels.de/docs/modules/Core.html) | Kernklassen der UserApps-API: App-Lifecycle, Server-Zugriff, User-Interaktion und grundlegende Hilfsmittel |
+| [User](https://developer.knuddels.de/docs/modules/User.html) | Klassen für User-Informationen, Geschlecht, Status, Client-Typ und Bot-Steuerung |
+| [Channel](https://developer.knuddels.de/docs/modules/Channel.html) | Klassen für den Zugriff auf Channel-Eigenschaften, Konfiguration, Rechte und Einschränkungen |
+| [HTMLUI](https://developer.knuddels.de/docs/modules/HTMLUI.html) | Klassen für HTML-basierte App-Inhalte, Overlays und die Kommunikation mit dem Client-Frontend |
+| [Persistence](https://developer.knuddels.de/docs/modules/Persistence.html) | Klassen für die persistente Datenspeicherung von Apps und userbezogenen Daten |
+| [Knuddel](https://developer.knuddels.de/docs/modules/Knuddel.html) | Klassen für Knuddel-Transaktionen, Knuddel-Töpfe und Knuddel-Beträge |
+| [Payment](https://developer.knuddels.de/docs/modules/Payment.html) | Klassen für In-App-Käufe, den Knuddel-Shop und Loyalty-Programm |
+| [Toplist](https://developer.knuddels.de/docs/modules/Toplist.html) | Klassen für die Erstellung und Verwaltung von Toplisten innerhalb von Apps |
+| [GlobalApps](https://developer.knuddels.de/docs/modules/GlobalApps.html) | Klassen für die Konfiguration und Verwaltung von globalen Apps und deren Instanzen |
+| [ExternalServerAccess](https://developer.knuddels.de/docs/modules/ExternalServerAccess.html) | Klassen für HTTP-Zugriffe auf externe Server, inklusive Request/Response-Handling und HTTP-Header |
+| [Dice](https://developer.knuddels.de/docs/modules/Dice.html) | Klassen für Würfelspiele: Konfiguration, Ergebnisse und Events |
 
 ---
 

@@ -8,6 +8,8 @@ Globale Apps erscheinen im **"Apps & Spiele"-Menü** des Knuddels-Clients und k�
 
 Eine normale UserApp ist an einen Channel gebunden. Eine **Globale App** registriert sich zusätzlich im System-Menü, sodass Nutzer sie von überall aus starten können – ohne den Channel wechseln zu müssen.
 
+> **Hinweis:** Ein normales Mitglied kann nur **eine** Globale App registrieren. Wenn du weitere Globale Apps benötigst, wende dich an den Support unter [hilfe.knuddels.de](https://hilfe.knuddels.de).
+
 ---
 
 ## Globale App registrieren
@@ -86,7 +88,7 @@ globalAppConfig.setAllowedGenders([Gender.Male, Gender.Female]); // Erlaubte Ges
 // Icon für die App-Übersicht (140 x 114 px)
 globalAppConfig.setImagePath('icon.png');
 
-// Featured-Bild (für Hervorhebungen)
+// Featured-Bild (366 x 145 px) – wird aktuell nicht verwendet
 globalAppConfig.setFeaturedImagePath('featured.png');
 ```
 

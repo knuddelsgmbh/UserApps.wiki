@@ -34,6 +34,7 @@ Der Server-Code reagiert auf Events wie Nachrichten, Nutzer-Beitritte oder Zahlu
 - **[Knuddel und Zahlungen](Knuddel-und-Zahlungen)** – Transfers, Käufe, `KnuddelAccount`
 - **[Toplisten](Toplisten)** – Ranglisten und Highscores
 - **[Globale Apps](Globale-Apps)** – Apps im "Apps & Spiele"-Menü
+- **[Quests](Quests)** – Aufgaben für Nutzer
 - **[Externe Server-Kommunikation](Externe-Server)** – HTTP-Requests an externe APIs
 
 ### Tutorials

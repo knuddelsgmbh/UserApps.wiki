@@ -98,6 +98,40 @@ popup.addCloseListener(function(user, appContent) {
 
 ---
 
+## Event an alle offenen Sessions senden
+
+Über `appContent.sendEvent()` kannst du ein Event an **alle Nutzer** senden, die diesen AppContent geöffnet haben. Das ist nützlich, um z.B. Spielstände oder Statusänderungen an alle Teilnehmer gleichzeitig zu übermitteln:
+
+```javascript
+// Servercode
+var popup = AppContent.popupContent(new HTMLFile("game.html", {}), 480, 720);
+
+// Popup an mehrere Nutzer senden
+var nutzer = KnuddelsServer.getChannel().getOnlineUsers(UserType.Human);
+for (var i = 0; i < nutzer.length; i++) {
+    if (nutzer[i].canShowAppViewMode(AppViewMode.Popup)) {
+        nutzer[i].sendAppContent(popup);
+    }
+}
+
+// Später: Event an ALLE Nutzer senden, die dieses popup geöffnet haben
+popup.sendEvent('scoreUpdate', { topScore: 9001, leader: 'MaxMustermann' });
+```
+
+```javascript
+// Clientcode (www/game.html)
+if (typeof Client !== 'undefined') {
+    Client.addEventListener('scoreUpdate', function(event) {
+        document.getElementById('topScore').textContent = event.data.topScore;
+        document.getElementById('leader').textContent = event.data.leader;
+    });
+}
+```
+
+> **Hinweis:** Der `type` darf maximal **100 Zeichen** lang sein (das Zeichen `*` ist nicht erlaubt). Die `data` werden als JSON übermittelt und dürfen maximal **10.000 Zeichen** lang sein (bei DirectConnection: 1 MB).
+
+---
+
 ## AppContent ersetzen
 
 Du kannst eine laufende UI durch eine neue ersetzen:
@@ -186,6 +220,18 @@ onEventReceived: function(user, type, data, appContentSession) {
     }
 },
 ```
+
+---
+
+## iOS-Hinweis
+
+Damit sich die HTML-UI auf **iOS-Geräten** öffnen lässt, muss in der `app.config` eine gültige `appleDeveloperId` hinterlegt sein:
+
+```properties
+appleDeveloperId = DEINE_APPLE_ID
+```
+
+Ohne diese Angabe wird die App auf iOS nicht geöffnet. Weitere Informationen dazu findest du in den [FAQ](FAQ#meine-app-startet-nicht-unter-ios-was-tun).
 
 ---
 

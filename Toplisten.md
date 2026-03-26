@@ -1,6 +1,6 @@
 # Toplisten
 
-Toplisten sind Ranglisten, die auf `UserPersistenceNumbers`-Werten basieren. Sie werden automatisch im Channel und in Profilen angezeigt.
+Toplisten sind Ranglisten, die auf `UserPersistenceNumbers`-Werten basieren. Sie werden automatisch unter `/apptop` im Channel angezeigt.
 
 ---
 
@@ -79,6 +79,22 @@ var labelById = toplist.getLabel(12345);  // Auch per userId möglich
 
 ---
 
+## Toplisten im Profil anzeigen
+
+Toplisten werden **nicht** automatisch im Nutzerprofil angezeigt. Dafür benötigst du `AppProfileEntryAccess`, mit dem du Einträge im Profil eines Nutzers erstellen kannst:
+
+```javascript
+var appProfileEntryAccess = KnuddelsServer.getAppProfileEntryAccess();
+
+// Toplist-basierten Profileintrag erstellen
+var toplist = KnuddelsServer.getToplistAccess().getToplist('points');
+appProfileEntryAccess.createOrUpdateEntry(toplist);
+```
+
+→ [AppProfileEntryAccess-Dokumentation](https://developer.knuddels.de/docs/classes/AppProfileEntryAccess.html)
+
+---
+
 ## API-Referenz
 
 - [ToplistAccess](https://developer.knuddels.de/docs/classes/ToplistAccess.html) – Toplist-Verwaltung
@@ -86,6 +102,7 @@ var labelById = toplist.getLabel(12345);  // Auch per userId möglich
 - [ToplistDisplayType](https://developer.knuddels.de/docs/classes/ToplistDisplayType.html) – Anzeigemodi
 - [ToplistRankChangeEvent](https://developer.knuddels.de/docs/classes/ToplistRankChangeEvent.html)
 - [ToplistLabelChangeEvent](https://developer.knuddels.de/docs/classes/ToplistLabelChangeEvent.html)
+- [AppProfileEntryAccess](https://developer.knuddels.de/docs/classes/AppProfileEntryAccess.html) – Profileinträge
 
 ---
 

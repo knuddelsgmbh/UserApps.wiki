@@ -86,18 +86,7 @@ Registriere sie als **Globale App**. Siehe [Globale Apps](Globale-Apps).
 
 ### Wie kann ich Quests einbauen?
 
-Quests werden über das `QuestAccess`-Objekt als gelöst markiert. Die Methode `solvedQuest()` setzt die angegebene Quest auf erledigt:
-
-```javascript
-// Innerhalb von var App = { ... };
-// z.B. in einem Event-Handler oder Chat-Befehl:
-var questAccess = user.getQuestAccess();
-questAccess.solvedQuest('questName');
-```
-
-Quests müssen vorab bei Knuddels eingereicht werden: [Quest einreichen](https://docs.google.com/forms/d/e/1FAIpQLSeQyYXrubeuZMGOSDYu1jlWSxN7tWDns66bKP4tcadZyIYlHA/viewform)
-
-→ [QuestAccess-Dokumentation](https://developer.knuddels.de/docs/classes/QuestAccess.html)
+Siehe die ausführliche Dokumentation unter [Quests](Quests).
 
 ---
 
