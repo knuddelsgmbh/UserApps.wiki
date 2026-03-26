@@ -203,6 +203,12 @@ function spielBeitreten(user) {
             user.getProfileLink() + ' sucht einen Gegner für Tic-Tac-Toe! ' +
             'Schreibe °>/tttplay|/tttplay<° um mitzuspielen.'
         );
+
+        // App nur öffnen, wenn der Spieler noch kein Popup offen hat
+        // (bei "Nochmal spielen" ist das Popup bereits offen)
+        if (user.getAppContentSessions(AppViewMode.Popup).length === 0) {
+            oeffneApp(user);
+        }
     } else {
         // Zweiter Spieler: Spiel starten!
         var spielerX = warteschlange;
@@ -218,6 +224,7 @@ function spielBeitreten(user) {
 
 - Erst wird geprüft, ob der Spieler schon in einem laufenden Spiel oder in der Warteschlange ist.
 - Der erste Spieler kommt in die `warteschlange`, und im Channel wird eine öffentliche Nachricht gepostet, damit andere mitspielen können.
+- Bevor die App geöffnet wird, prüfen wir mit `getAppContentSessions()`, ob der Spieler bereits ein Popup offen hat. Bei einem Rematch ("Nochmal spielen") ist das der Fall – dann wird kein neues Popup geöffnet, da das bestehende weiter genutzt wird.
 - Sobald ein zweiter Spieler `/tttplay` eingibt, wird das Spiel gestartet.
 
 ---
@@ -244,7 +251,16 @@ function spielStarten(spielerX, spielerO) {
         spielerO.getProfileLink() + ' (O) – Das Spiel beginnt!'
     );
 
-    // Beide Spieler bekommen die App geöffnet
+    // App nur öffnen, wenn der Spieler noch kein Popup offen hat.
+    // Bei "Nochmal spielen" ist das Popup bereits offen – dann nur Update senden.
+    if (spielerX.getAppContentSessions(AppViewMode.Popup).length === 0) {
+        oeffneApp(spielerX);
+    }
+    if (spielerO.getAppContentSessions(AppViewMode.Popup).length === 0) {
+        oeffneApp(spielerO);
+    }
+
+    // Spielzustand an beide Spieler senden
     sendeSpielUpdate(spielerX);
     sendeSpielUpdate(spielerO);
 }
@@ -923,6 +939,14 @@ Jetzt kommt der interaktive Teil. Füge diesen `<script>`-Block vor dem schließ
             }
         }
 
+        // ===== Hilfsfunktion: HTML-Sonderzeichen escapen (XSS-Schutz) =====
+
+        function escapeHtml(text) {
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(text));
+            return div.innerHTML;
+        }
+
         // ===== Bestenliste anzeigen =====
 
         function toplisteAnzeigen(liste) {
@@ -938,7 +962,7 @@ Jetzt kommt der interaktive Teil. Füge diesen `<script>`-Block vor dem schließ
                 var eintrag = liste[i];
                 html += '<div class="topliste-eintrag">';
                 html += '<span class="rang">#' + eintrag.position + '</span>';
-                html += '<span class="spieler-name">' + eintrag.name + '</span>';
+                html += '<span class="spieler-name">' + escapeHtml(eintrag.name) + '</span>';
                 html += '<span class="siege-zahl">' + eintrag.siege + ' Siege</span>';
                 html += '</div>';
             }
