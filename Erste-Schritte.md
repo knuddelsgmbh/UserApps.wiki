@@ -31,6 +31,8 @@ Bevor du loslegen kannst, brauchst du:
 
 ## Deine erste App erstellen
 
+> **Tipp:** Als Ausgangspunkt stehen offizielle Projekt-Templates bereit – in [JavaScript](https://github.com/knuddelsgmbh/UserApps/tree/main/templates/template-javascript) und [TypeScript](https://github.com/knuddelsgmbh/UserApps/tree/main/templates/template-typescript). Sie enthalten eine fertige Projektstruktur mit allen wichtigen Hooks, `app.config`, Frontend und README.
+
 ### 1. Projektordner anlegen
 
 Erstelle auf deinem Computer folgende Dateistruktur:
@@ -243,18 +245,18 @@ Lade die passenden Dateien herunter und lege sie in deinem Projektordner ab. In 
 
 ### Variante 3: TypeScript mit Kompilierung
 
-Wenn du deinen Server-Code direkt in TypeScript schreiben möchtest, bietet Knuddels ein [Beispiel-Projekt auf GitHub](https://github.com/Knuddels/TypeScript-UserApp-Server):
+Wenn du deinen Server-Code direkt in TypeScript schreiben möchtest, nutze das offizielle [TypeScript-Template](https://github.com/knuddelsgmbh/UserApps/tree/main/templates/template-typescript). Es enthält eine fertige `tsconfig.json`, ein `package.json` mit Build-Scripts und die offiziellen Type-Definitionen:
 
 ```bash
-git clone https://github.com/Knuddels/TypeScript-UserApp-Server.git
-cd TypeScript-UserApp-Server
+# Template-Ordner kopieren, dann:
+cd template-typescript
 npm install
 npm run build
 ```
 
-Der Build-Prozess kompiliert dein TypeScript zu einer `main.js`, die du wie gewohnt per FTP hochladen kannst.
+Der Build-Prozess kompiliert dein TypeScript zu einer `main.js` im `build/`-Ordner, die du wie gewohnt per FTP hochladen kannst. Während der Entwicklung kannst du mit `npm run watch` automatisch bei jeder Änderung neu kompilieren lassen.
 
-> **Wichtig:** Auch bei TypeScript muss das kompilierte JavaScript ES5-kompatibel sein, da der Knuddels-Server die Rhino Engine nutzt. Das Beispiel-Projekt ist bereits entsprechend konfiguriert (`"target": "ES5"` in der `tsconfig.json`).
+> **Wichtig:** Auch bei TypeScript muss das kompilierte JavaScript ES5-kompatibel sein, da der Knuddels-Server die Rhino Engine nutzt. Das Template ist bereits entsprechend konfiguriert (`"target": "ES5"` in der `tsconfig.json`).
 
 ### Was bringt das konkret?
 
